@@ -1,0 +1,72 @@
+<!-- Profiles Section -->
+<section id="profiles" class="mb-16">
+    <div class="flex items-center gap-4 mb-6">
+        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-500/20 to-emerald-600/10 border border-emerald-500/30 flex items-center justify-center">
+            <span class="text-2xl">📋</span>
+        </div>
+        <div>
+            <h2 class="orbitron text-2xl font-bold text-white">Talent Profiles</h2>
+            <p class="text-sm text-gray-500 mono">/api/v1/profiles/</p>
+        </div>
+        <span class="ml-auto px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-400 text-xs font-medium">35 endpoints</span>
+    </div>
+
+    <p class="text-gray-400 text-sm mb-6">All ViewSets provide: list, create, retrieve, update, partial_update, destroy</p>
+
+    <!-- Profiles ViewSet -->
+    <h3 class="text-lg font-medium mb-4 text-gray-300">Profiles</h3>
+    <div class="glass-card rounded-xl p-6 mb-6">
+        <div class="grid grid-cols-3 md:grid-cols-6 gap-2 mb-4">
+            <span class="method-get px-2 py-1 rounded text-xs font-bold mono text-center">GET</span>
+            <span class="method-post px-2 py-1 rounded text-xs font-bold mono text-center">POST</span>
+            <span class="method-get px-2 py-1 rounded text-xs font-bold mono text-center">GET</span>
+            <span class="method-put px-2 py-1 rounded text-xs font-bold mono text-center">PUT</span>
+            <span class="method-patch px-2 py-1 rounded text-xs font-bold mono text-center">PATCH</span>
+            <span class="method-delete px-2 py-1 rounded text-xs font-bold mono text-center">DELETE</span>
+        </div>
+        <code class="text-gray-300">/api/v1/profiles/profiles/</code>
+        <p class="text-gray-500 text-xs mt-2">Manage talent profiles - personal info, bio, preferences</p>
+    </div>
+
+    <!-- Skills ViewSet -->
+    <h3 class="text-lg font-medium mb-4 text-gray-300">Skills</h3>
+    <div class="grid md:grid-cols-2 gap-4 mb-6">
+        <div class="glass-card rounded-xl p-5">
+            <code class="text-gray-300 text-sm">/api/v1/profiles/skills/</code>
+            <p class="text-gray-500 text-xs mt-2">Master skills catalog</p>
+        </div>
+        <div class="glass-card rounded-xl p-5">
+            <code class="text-gray-300 text-sm">/api/v1/profiles/my-skills/</code>
+            <p class="text-gray-500 text-xs mt-2">User's skills with proficiency levels</p>
+        </div>
+    </div>
+
+    <!-- Education ViewSet -->
+    <h3 class="text-lg font-medium mb-4 text-gray-300">Education</h3>
+    <div class="glass-card rounded-xl p-5 mb-6">
+        <code class="text-gray-300 text-sm">/api/v1/profiles/education/</code>
+        <p class="text-gray-500 text-xs mt-2">Educational background - degrees, institutions, dates</p>
+    </div>
+
+    <!-- Experience ViewSet -->
+    <h3 class="text-lg font-medium mb-4 text-gray-300">Work Experience</h3>
+    <div class="glass-card rounded-xl p-5 mb-6">
+        <code class="text-gray-300 text-sm">/api/v1/profiles/experience/</code>
+        <p class="text-gray-500 text-xs mt-2">Work history - positions, companies, responsibilities</p>
+    </div>
+
+    <!-- Certifications ViewSet -->
+    <h3 class="text-lg font-medium mb-4 text-gray-300">Certifications</h3>
+    <div class="glass-card rounded-xl p-5 mb-6">
+        <code class="text-gray-300 text-sm">/api/v1/profiles/certifications/</code>
+        <p class="text-gray-500 text-xs mt-2">Professional certifications and credentials</p>
+    </div>
+
+    <!-- Languages ViewSet -->
+    <h3 class="text-lg font-medium mb-4 text-gray-300">Languages</h3>
+    <div class="glass-card rounded-xl p-5">
+        <code class="text-gray-300 text-sm">/api/v1/profiles/languages/</code>
+        <p class="text-gray-500 text-xs mt-2">Language proficiencies</p>
+    </div>
+</section>
+

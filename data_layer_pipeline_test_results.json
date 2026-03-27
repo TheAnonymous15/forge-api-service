@@ -1,0 +1,18 @@
+{
+  "timestamp": "2026-03-25T09:42:01.786739",
+  "api_service_url": "http://localhost:9001",
+  "data_layer_url": "http://localhost:9005",
+  "test_email": "daniel.kinyua@tutamail.com",
+  "action": "reject",
+  "request_id": "dcc61096-0e9d-4794-a142-6ddca8ee7806",
+  "results": {
+    "api_service_health": true,
+    "data_layer_health": true,
+    "create_request": true,
+    "list_requests": true,
+    "get_request": true,
+    "action": true,
+    "verify": true
+  },
+  "all_passed": true
+}

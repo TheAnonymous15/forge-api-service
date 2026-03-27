@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify Your Email - ForgeForth Africa</title>
+</head>
+<body style="margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #0f172a;">
+    <table role="presentation" style="width: 100%; border-collapse: collapse; background-color: #0f172a;">
+        <tr>
+            <td align="center" style="padding: 40px 20px;">
+                <!-- Main Card Container -->
+                <table role="presentation" style="width: 100%; max-width: 520px; border-collapse: collapse;">
+                    <tr>
+                        <td style="background: linear-gradient(145deg, rgba(30, 41, 59, 0.95) 0%, rgba(15, 23, 42, 0.98) 100%); border-radius: 24px; border: 1px solid rgba(148, 163, 184, 0.1); box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);">
+
+                            <!-- Logo/Brand Section -->
+                            <table role="presentation" style="width: 100%; border-collapse: collapse;">
+                                <tr>
+                                    <td style="padding: 32px 32px 24px 32px;">
+                                        <table role="presentation" style="border-collapse: collapse;">
+                                            <tr>
+                                                <td style="background: linear-gradient(135deg, rgba(139, 92, 246, 0.3) 0%, rgba(59, 130, 246, 0.2) 100%); border-radius: 12px; padding: 12px 20px; border: 1px solid rgba(139, 92, 246, 0.3);">
+                                                    <span style="color: #ffffff; font-size: 16px; font-weight: 600; letter-spacing: 0.5px;">ForgeForth Africa</span>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                            </table>
+
+                            <!-- Welcome Message -->
+                            <table role="presentation" style="width: 100%; border-collapse: collapse;">
+                                <tr>
+                                    <td style="padding: 0 32px 16px 32px;">
+                                        <h1 style="margin: 0; color: #ffffff; font-size: 22px; font-weight: 600; line-height: 1.3;">
+                                            Welcome to ForgeForth Africa, {{ first_name }}!
+                                        </h1>
+                                    </td>
+                                </tr>
+                            </table>
+
+                            <!-- Description Text -->
+                            <table role="presentation" style="width: 100%; border-collapse: collapse;">
+                                <tr>
+                                    <td style="padding: 0 32px 8px 32px;">
+                                        <p style="margin: 0; color: #94a3b8; font-size: 15px; line-height: 1.6;">
+                                            Thank you for creating an account with us. You're one step away from joining Africa's leading talent platform.
+                                        </p>
+                                    </td>
+                                </tr>
+                            </table>
+
+                            <!-- Verify Instruction -->
+                            <table role="presentation" style="width: 100%; border-collapse: collapse;">
+                                <tr>
+                                    <td style="padding: 16px 32px 24px 32px;">
+                                        <p style="margin: 0; color: #cbd5e1; font-size: 15px; line-height: 1.5;">
+                                            Please verify your email address to activate your account:
+                                        </p>
+                                    </td>
+                                </tr>
+                            </table>
+
+                            <!-- Verify Button -->
+                            <table role="presentation" style="width: 100%; border-collapse: collapse;">
+                                <tr>
+                                    <td style="padding: 0 32px 24px 32px;">
+                                        <a href="{{ verification_url }}"
+                                           style="display: inline-block;
+                                                  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+                                                  color: #ffffff;
+                                                  text-decoration: none;
+                                                  padding: 14px 32px;
+                                                  border-radius: 10px;
+                                                  font-size: 15px;
+                                                  font-weight: 600;
+                                                  box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);">
+                                            Verify My Email
+                                        </a>
+                                    </td>
+                                </tr>
+                            </table>
+
+                            <!-- Expiry Notice -->
+                            <table role="presentation" style="width: 100%; border-collapse: collapse;">
+                                <tr>
+                                    <td style="padding: 0 32px 28px 32px;">
+                                        <p style="margin: 0; color: #64748b; font-size: 14px;">
+                                            This link is valid for <strong style="color: #94a3b8;">24 hours</strong>.
+                                        </p>
+                                    </td>
+                                </tr>
+                            </table>
+
+                            <!-- Security Warning Box -->
+                            <table role="presentation" style="width: 100%; border-collapse: collapse;">
+                                <tr>
+                                    <td style="padding: 0 32px 32px 32px;">
+                                        <table role="presentation" style="width: 100%; border-collapse: collapse; background: rgba(251, 191, 36, 0.08); border-radius: 12px; border-left: 3px solid rgba(251, 191, 36, 0.6);">
+                                            <tr>
+                                                <td style="padding: 16px 20px;">
+                                                    <p style="margin: 0; color: #94a3b8; font-size: 13px; line-height: 1.5;">
+                                                        <span style="color: #fbbf24; font-weight: 600;">Didn't register?</span>
+                                                        If you didn't create this account, please ignore this email, delete it or contact us at
+                                                        <a href="mailto:security@forgeforthafrica.com" style="color: #60a5fa; text-decoration: none;">security@forgeforthafrica.com</a>
+                                                    </p>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                            </table>
+
+                            <!-- Footer -->
+                            <table role="presentation" style="width: 100%; border-collapse: collapse;">
+                                <tr>
+                                    <td style="padding: 0 32px 32px 32px; border-top: 1px solid rgba(148, 163, 184, 0.1);">
+                                        <p style="margin: 20px 0 0 0; color: #475569; font-size: 12px; text-align: center;">
+                                            &copy; {{ current_year }} ForgeForth Africa
+                                        </p>
+                                    </td>
+                                </tr>
+                            </table>
+
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>
+

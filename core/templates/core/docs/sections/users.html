@@ -1,0 +1,54 @@
+<!-- Users Section -->
+<section id="users" class="mb-16">
+    <div class="flex items-center gap-4 mb-6">
+        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-500/20 to-cyan-600/10 border border-cyan-500/30 flex items-center justify-center">
+            <span class="text-2xl">👤</span>
+        </div>
+        <div>
+            <h2 class="orbitron text-2xl font-bold text-white">Users</h2>
+            <p class="text-sm text-gray-500 mono">/api/v1/users/</p>
+        </div>
+        <span class="ml-auto px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-400 text-xs font-medium">8 endpoints</span>
+    </div>
+
+    <div class="glass-card rounded-xl overflow-hidden">
+        <div class="divide-y divide-white/5">
+            <div class="endpoint-row flex items-center gap-4 p-4">
+                <span class="method-get px-2 py-1 rounded text-xs font-bold mono">GET</span>
+                <code class="text-sm text-gray-300 flex-1">/api/v1/users/</code>
+                <span class="text-xs text-gray-500">List all users (admin)</span>
+            </div>
+            <div class="endpoint-row flex items-center gap-4 p-4">
+                <span class="method-get px-2 py-1 rounded text-xs font-bold mono">GET</span>
+                <code class="text-sm text-gray-300 flex-1">/api/v1/users/{id}/</code>
+                <span class="text-xs text-gray-500">Get user by ID</span>
+            </div>
+            <div class="endpoint-row flex items-center gap-4 p-4">
+                <span class="method-put px-2 py-1 rounded text-xs font-bold mono">PUT</span>
+                <code class="text-sm text-gray-300 flex-1">/api/v1/users/{id}/</code>
+                <span class="text-xs text-gray-500">Update user</span>
+            </div>
+            <div class="endpoint-row flex items-center gap-4 p-4">
+                <span class="method-patch px-2 py-1 rounded text-xs font-bold mono">PATCH</span>
+                <code class="text-sm text-gray-300 flex-1">/api/v1/users/{id}/</code>
+                <span class="text-xs text-gray-500">Partial update user</span>
+            </div>
+            <div class="endpoint-row flex items-center gap-4 p-4">
+                <span class="method-delete px-2 py-1 rounded text-xs font-bold mono">DELETE</span>
+                <code class="text-sm text-gray-300 flex-1">/api/v1/users/{id}/</code>
+                <span class="text-xs text-gray-500">Delete user</span>
+            </div>
+            <div class="endpoint-row flex items-center gap-4 p-4">
+                <span class="method-get px-2 py-1 rounded text-xs font-bold mono">GET</span>
+                <code class="text-sm text-gray-300 flex-1">/api/v1/users/stats/</code>
+                <span class="text-xs text-gray-500">Get user statistics</span>
+            </div>
+            <div class="endpoint-row flex items-center gap-4 p-4">
+                <span class="method-post px-2 py-1 rounded text-xs font-bold mono">POST</span>
+                <code class="text-sm text-gray-300 flex-1">/api/v1/users/{id}/deactivate/</code>
+                <span class="text-xs text-gray-500">Deactivate user account</span>
+            </div>
+        </div>
+    </div>
+</section>
+

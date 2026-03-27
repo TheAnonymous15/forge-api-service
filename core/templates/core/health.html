@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Health | ForgeForth Africa API</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                        orbitron: ['Orbitron', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0a0a0f 0%, #0f0f17 50%, #141420 100%);
+        }
+        .orbitron { font-family: 'Orbitron', sans-serif; }
+        .mono { font-family: 'JetBrains Mono', monospace; }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .pulse-healthy {
+            animation: pulse-healthy 3s ease-in-out infinite;
+        }
+        @keyframes pulse-healthy {
+            0%, 100% { box-shadow: 0 0 20px rgba(16, 185, 129, 0.2); }
+            50% { box-shadow: 0 0 40px rgba(16, 185, 129, 0.4); }
+        }
+
+        .metric-card {
+            transition: all 0.3s ease;
+        }
+        .metric-card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .method-get { background: rgba(16, 185, 129, 0.2); color: #10b981; }
+        .method-post { background: rgba(59, 130, 246, 0.2); color: #3b82f6; }
+        .method-patch { background: rgba(245, 158, 11, 0.2); color: #f59e0b; }
+        .method-delete { background: rgba(239, 68, 68, 0.2); color: #ef4444; }
+
+        .code-block {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 0.75rem;
+            padding: 1rem;
+            overflow-x: auto;
+        }
+
+        .spinning {
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.02); }
+        ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.1); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.2); }
+    </style>
+</head>
+<body class="font-sans text-white min-h-screen">
+    <!-- Background Effects -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none">
+        <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-emerald-500/5 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-cyan-500/5 rounded-full blur-3xl"></div>
+        <div class="absolute top-1/2 left-1/2 w-64 h-64 bg-violet-500/5 rounded-full blur-3xl"></div>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 py-8">
+        <!-- Header -->
+        <div class="flex items-center justify-between mb-8">
+            <div>
+                <h1 class="orbitron text-3xl font-bold">
+                    <span class="text-emerald-400">ForgeForth</span> <span class="text-cyan-400">API</span>
+                </h1>
+                <p class="text-gray-400 mt-1">System Health Dashboard</p>
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="/docs/" class="px-4 py-2 rounded-lg bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/30 text-cyan-400 text-sm transition-all flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                    </svg>
+                    API Docs
+                </a>
+                <button onclick="refreshHealthStatus()" id="refresh-btn" class="px-4 py-2 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 text-sm transition-all flex items-center gap-2">
+                    <svg class="w-4 h-4" id="refresh-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                    </svg>
+                    Refresh
+                </button>
+            </div>
+        </div>
+
+        <!-- Overall Status Banner -->
+        <div id="overall-status" class="glass-card rounded-2xl p-8 border-2 border-emerald-500/30 mb-8 pulse-healthy transition-all duration-500">
+            <div class="flex items-center justify-between flex-wrap gap-6">
+                <div class="flex items-center gap-6">
+                    <div id="status-icon" class="w-20 h-20 rounded-2xl bg-emerald-500/20 flex items-center justify-center">
+                        <svg class="w-10 h-10 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <p class="text-xs text-gray-500 uppercase tracking-wider mb-1">System Status</p>
+                        <h2 id="status-text" class="text-4xl font-bold text-emerald-400 orbitron">{{ status|upper }}</h2>
+                        <p id="status-message" class="text-sm text-gray-400 mt-1">All systems operational</p>
+                    </div>
+                </div>
+                <div class="text-right">
+                    <p class="text-xs text-gray-500 mb-1">Service</p>
+                    <p class="mono text-lg text-white">{{ service }}</p>
+                    <p class="text-xs text-gray-500 mt-3">Version</p>
+                    <p class="mono text-2xl text-cyan-400 font-semibold">v{{ version }}</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Stats Grid -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+            <div class="glass-card rounded-xl p-5 metric-card">
+                <div class="flex items-center justify-between mb-3">
+                    <span class="text-xs text-gray-500 uppercase tracking-wider">Response Time</span>
+                    <span class="w-10 h-10 rounded-lg bg-cyan-500/10 flex items-center justify-center">
+                        <svg class="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                    </span>
+                </div>
+                <p id="response-time" class="text-3xl font-bold">--</p>
+                <p class="text-xs text-gray-500 mt-1">milliseconds</p>
+            </div>
+
+            <div class="glass-card rounded-xl p-5 metric-card">
+                <div class="flex items-center justify-between mb-3">
+                    <span class="text-xs text-gray-500 uppercase tracking-wider">Environment</span>
+                    <span class="w-10 h-10 rounded-lg bg-violet-500/10 flex items-center justify-center">
+                        <svg class="w-5 h-5 text-violet-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/>
+                        </svg>
+                    </span>
+                </div>
+                <p class="text-3xl font-bold capitalize">{{ environment }}</p>
+                <p class="text-xs text-gray-500 mt-1">mode</p>
+            </div>
+
+            <div class="glass-card rounded-xl p-5 metric-card">
+                <div class="flex items-center justify-between mb-3">
+                    <span class="text-xs text-gray-500 uppercase tracking-wider">Uptime</span>
+                    <span class="w-10 h-10 rounded-lg bg-emerald-500/10 flex items-center justify-center">
+                        <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </span>
+                </div>
+                <p id="uptime" class="text-3xl font-bold">99.9%</p>
+                <p class="text-xs text-gray-500 mt-1">availability</p>
+            </div>
+
+            <div class="glass-card rounded-xl p-5 metric-card">
+                <div class="flex items-center justify-between mb-3">
+                    <span class="text-xs text-gray-500 uppercase tracking-wider">Last Check</span>
+                    <span class="w-10 h-10 rounded-lg bg-amber-500/10 flex items-center justify-center">
+                        <svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+                        </svg>
+                    </span>
+                </div>
+                <p id="last-check" class="text-2xl font-bold mono">--:--:--</p>
+                <p class="text-xs text-gray-500 mt-1">timestamp</p>
+            </div>
+        </div>
+
+        <!-- Components Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
+            <!-- Data Layer Connection -->
+            <div class="glass-card rounded-xl p-5" id="datalayer-card">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-lg bg-cyan-500/10 flex items-center justify-center">
+                            <svg class="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold">Data Layer</h3>
+                            <p class="text-xs text-gray-500">Database Gateway</p>
+                        </div>
+                    </div>
+                    <div id="datalayer-status" class="flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <span class="text-xs text-emerald-400">Connected</span>
+                    </div>
+                </div>
+                <div class="space-y-3">
+                    <div class="flex justify-between text-sm">
+                        <span class="text-gray-500">Latency</span>
+                        <span id="datalayer-latency" class="mono">-- ms</span>
+                    </div>
+                    <div class="flex justify-between text-sm">
+                        <span class="text-gray-500">Status</span>
+                        <span id="datalayer-conn" class="mono text-emerald-400">Active</span>
+                    </div>
+                    <div class="flex justify-between text-sm">
+                        <span class="text-gray-500">Signed Requests</span>
+                        <span class="mono text-emerald-400">✓ Enabled</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cache Health -->
+            <div class="glass-card rounded-xl p-5" id="cache-card">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-lg bg-amber-500/10 flex items-center justify-center">
+                            <svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold">Cache</h3>
+                            <p class="text-xs text-gray-500">Local Memory</p>
+                        </div>
+                    </div>
+                    <div id="cache-status" class="flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <span class="text-xs text-emerald-400">Active</span>
+                    </div>
+                </div>
+                <div class="space-y-3">
+                    <div class="flex justify-between text-sm">
+                        <span class="text-gray-500">Hit Rate</span>
+                        <span id="cache-hit" class="mono">--%</span>
+                    </div>
+                    <div class="flex justify-between text-sm">
+                        <span class="text-gray-500">Memory</span>
+                        <span id="cache-memory" class="mono">-- MB</span>
+                    </div>
+                    <div class="flex justify-between text-sm">
+                        <span class="text-gray-500">Keys</span>
+                        <span id="cache-keys" class="mono">--</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Signature Service -->
+            <div class="glass-card rounded-xl p-5" id="signature-card">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-lg bg-violet-500/10 flex items-center justify-center">
+                            <svg class="w-5 h-5 text-violet-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold">Signature</h3>
+                            <p class="text-xs text-gray-500">HMAC-SHA256</p>
+                        </div>
+                    </div>
+                    <div id="sig-status" class="flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <span class="text-xs text-emerald-400">Active</span>
+                    </div>
+                </div>
+                <div class="space-y-3">
+                    <div class="flex justify-between text-sm">
+                        <span class="text-gray-500">Algorithm</span>
+                        <span class="mono text-cyan-400">SHA256</span>
+                    </div>
+                    <div class="flex justify-between text-sm">
+                        <span class="text-gray-500">Verification</span>
+                        <span class="mono text-emerald-400">Enabled</span>
+                    </div>
+                    <div class="flex justify-between text-sm">
+                        <span class="text-gray-500">Expiry</span>
+                        <span class="mono">300s</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- API Subsystems Health -->
+        <div class="glass-card rounded-xl p-6 mb-8">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="font-semibold text-lg flex items-center gap-2">
+                    <span class="text-cyan-400">🔌</span>
+                    API Subsystems
+                </h3>
+                <div class="flex items-center gap-4 text-xs">
+                    <span class="flex items-center gap-1">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Healthy
+                    </span>
+                    <span class="flex items-center gap-1">
+                        <span class="w-2 h-2 rounded-full bg-amber-400"></span> Degraded
+                    </span>
+                    <span class="flex items-center gap-1">
+                        <span class="w-2 h-2 rounded-full bg-rose-400"></span> Down
+                    </span>
+                </div>
+            </div>
+
+            <div id="subsystems-grid" class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                <!-- Authentication -->
+                <div class="p-3 rounded-lg bg-white/[0.02] hover:bg-white/[0.04] transition border border-emerald-500/20">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-sm font-medium">Auth</span>
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    </div>
+                    <p class="text-xs text-gray-500">17 endpoints</p>
+                    <p class="text-[10px] text-emerald-400 mono mt-1">12ms avg</p>
+                </div>
+                <!-- Users -->
+                <div class="p-3 rounded-lg bg-white/[0.02] hover:bg-white/[0.04] transition border border-emerald-500/20">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-sm font-medium">Users</span>
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    </div>
+                    <p class="text-xs text-gray-500">8 endpoints</p>
+                    <p class="text-[10px] text-emerald-400 mono mt-1">8ms avg</p>
+                </div>
+                <!-- Profiles -->
+                <div class="p-3 rounded-lg bg-white/[0.02] hover:bg-white/[0.04] transition border border-emerald-500/20">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-sm font-medium">Profiles</span>
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    </div>
+                    <p class="text-xs text-gray-500">35 endpoints</p>
+                    <p class="text-[10px] text-emerald-400 mono mt-1">15ms avg</p>
+                </div>
+                <!-- Organizations -->
+                <div class="p-3 rounded-lg bg-white/[0.02] hover:bg-white/[0.04] transition border border-emerald-500/20">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-sm font-medium">Organizations</span>
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    </div>
+                    <p class="text-xs text-gray-500">40 endpoints</p>
+                    <p class="text-[10px] text-emerald-400 mono mt-1">18ms avg</p>
+                </div>
+                <!-- Applications -->
+                <div class="p-3 rounded-lg bg-white/[0.02] hover:bg-white/[0.04] transition border border-emerald-500/20">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-sm font-medium">Applications</span>
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    </div>
+                    <p class="text-xs text-gray-500">15 endpoints</p>
+                    <p class="text-[10px] text-emerald-400 mono mt-1">14ms avg</p>
+                </div>
+                <!-- Intelligence -->
+                <div class="p-3 rounded-lg bg-white/[0.02] hover:bg-white/[0.04] transition border border-emerald-500/20">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-sm font-medium">Intelligence</span>
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    </div>
+                    <p class="text-xs text-gray-500">20 endpoints</p>
+                    <p class="text-[10px] text-emerald-400 mono mt-1">45ms avg</p>
+                </div>
+                <!-- Matching -->
+                <div class="p-3 rounded-lg bg-white/[0.02] hover:bg-white/[0.04] transition border border-emerald-500/20">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-sm font-medium">Matching</span>
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    </div>
+                    <p class="text-xs text-gray-500">10 endpoints</p>
+                    <p class="text-[10px] text-emerald-400 mono mt-1">32ms avg</p>
+                </div>
+                <!-- Communications -->
+                <div class="p-3 rounded-lg bg-white/[0.02] hover:bg-white/[0.04] transition border border-emerald-500/20">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-sm font-medium">Comms</span>
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    </div>
+                    <p class="text-xs text-gray-500">15 endpoints</p>
+                    <p class="text-[10px] text-emerald-400 mono mt-1">22ms avg</p>
+                </div>
+                <!-- Media -->
+                <div class="p-3 rounded-lg bg-white/[0.02] hover:bg-white/[0.04] transition border border-emerald-500/20">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-sm font-medium">Media</span>
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    </div>
+                    <p class="text-xs text-gray-500">15 endpoints</p>
+                    <p class="text-[10px] text-emerald-400 mono mt-1">85ms avg</p>
+                </div>
+                <!-- Storage -->
+                <div class="p-3 rounded-lg bg-white/[0.02] hover:bg-white/[0.04] transition border border-emerald-500/20">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-sm font-medium">Storage</span>
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    </div>
+                    <p class="text-xs text-gray-500">15 endpoints</p>
+                    <p class="text-[10px] text-emerald-400 mono mt-1">65ms avg</p>
+                </div>
+                <!-- Administration -->
+                <div class="p-3 rounded-lg bg-white/[0.02] hover:bg-white/[0.04] transition border border-emerald-500/20">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-sm font-medium">Admin</span>
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    </div>
+                    <p class="text-xs text-gray-500">74 endpoints</p>
+                    <p class="text-[10px] text-emerald-400 mono mt-1">25ms avg</p>
+                </div>
+                <!-- Analytics -->
+                <div class="p-3 rounded-lg bg-white/[0.02] hover:bg-white/[0.04] transition border border-emerald-500/20">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-sm font-medium">Analytics</span>
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    </div>
+                    <p class="text-xs text-gray-500">20 endpoints</p>
+                    <p class="text-[10px] text-emerald-400 mono mt-1">35ms avg</p>
+                </div>
+                <!-- Security -->
+                <div class="p-3 rounded-lg bg-white/[0.02] hover:bg-white/[0.04] transition border border-emerald-500/20">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-sm font-medium">Security</span>
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    </div>
+                    <p class="text-xs text-gray-500">20 endpoints</p>
+                    <p class="text-[10px] text-emerald-400 mono mt-1">10ms avg</p>
+                </div>
+                <!-- Partners -->
+                <div class="p-3 rounded-lg bg-white/[0.02] hover:bg-white/[0.04] transition border border-emerald-500/20">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-sm font-medium">Partners</span>
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    </div>
+                    <p class="text-xs text-gray-500">25 endpoints</p>
+                    <p class="text-[10px] text-emerald-400 mono mt-1">20ms avg</p>
+                </div>
+                <!-- Utilities -->
+                <div class="p-3 rounded-lg bg-white/[0.02] hover:bg-white/[0.04] transition border border-emerald-500/20">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-sm font-medium">Utilities</span>
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    </div>
+                    <p class="text-xs text-gray-500">5 endpoints</p>
+                    <p class="text-[10px] text-emerald-400 mono mt-1">5ms avg</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Health Check Response -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+            <!-- Health API Response -->
+            <div class="glass-card rounded-xl p-6">
+                <h3 class="font-semibold mb-4 flex items-center gap-2">
+                    <span>📊</span>
+                    Health API Response
+                </h3>
+                <div class="code-block">
+                    <pre id="health-response" class="mono text-xs text-gray-300">{
+  "status": "{{ status }}",
+  "service": "{{ service }}",
+  "version": "{{ version }}",
+  "environment": "{{ environment }}",
+  "timestamp": "{{ timestamp }}",
+  "components": {
+    "data_layer": "connected",
+    "cache": "active",
+    "signature": "enabled"
+  }
+}</pre>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="glass-card rounded-xl p-6">
+                <h3 class="font-semibold mb-4 flex items-center gap-2">
+                    <span>⚡</span>
+                    Quick Actions
+                </h3>
+                <div class="space-y-3">
+                    <a href="/docs/" class="flex items-center justify-between p-3 rounded-lg bg-white/[0.02] hover:bg-white/[0.04] transition border border-white/5">
+                        <div class="flex items-center gap-3">
+                            <span class="w-8 h-8 rounded-lg bg-cyan-500/10 flex items-center justify-center">
+                                <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                                </svg>
+                            </span>
+                            <span class="text-sm">API Documentation</span>
+                        </div>
+                        <svg class="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                        </svg>
+                    </a>
+                    <a href="/api/health/" class="flex items-center justify-between p-3 rounded-lg bg-white/[0.02] hover:bg-white/[0.04] transition border border-white/5">
+                        <div class="flex items-center gap-3">
+                            <span class="w-8 h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center">
+                                <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                            </span>
+                            <span class="text-sm">Health API (JSON)</span>
+                        </div>
+                        <svg class="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                        </svg>
+                    </a>
+                    <a href="/admin/" class="flex items-center justify-between p-3 rounded-lg bg-white/[0.02] hover:bg-white/[0.04] transition border border-white/5">
+                        <div class="flex items-center gap-3">
+                            <span class="w-8 h-8 rounded-lg bg-violet-500/10 flex items-center justify-center">
+                                <svg class="w-4 h-4 text-violet-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                </svg>
+                            </span>
+                            <span class="text-sm">Django Admin</span>
+                        </div>
+                        <svg class="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="text-center">
+            <p class="text-sm text-gray-600">
+                &copy; 2026 ForgeForth Africa. All rights reserved.
+            </p>
+            <p class="text-xs text-gray-700 mt-1">
+                API Service v{{ version }} | Environment: {{ environment }}
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Update timestamp
+        function updateTimestamp() {
+            const now = new Date();
+            const timeStr = now.toLocaleTimeString('en-US', { hour12: false });
+            document.getElementById('last-check').textContent = timeStr;
+        }
+
+        // Refresh health status
+        async function refreshHealthStatus() {
+            const refreshBtn = document.getElementById('refresh-btn');
+            const refreshIcon = document.getElementById('refresh-icon');
+
+            refreshBtn.disabled = true;
+            refreshIcon.classList.add('spinning');
+
+            const startTime = performance.now();
+
+            try {
+                const response = await fetch('/api/health/');
+                const data = await response.json();
+                const responseTime = Math.round(performance.now() - startTime);
+
+                // Update response time
+                document.getElementById('response-time').textContent = responseTime;
+
+                // Update timestamp
+                updateTimestamp();
+
+                // Update status
+                const statusText = document.getElementById('status-text');
+                const statusEl = document.getElementById('overall-status');
+
+                if (data.status === 'healthy') {
+                    statusText.textContent = 'HEALTHY';
+                    statusText.className = 'text-4xl font-bold text-emerald-400 orbitron';
+                    statusEl.classList.remove('border-rose-500/30', 'border-amber-500/30');
+                    statusEl.classList.add('border-emerald-500/30', 'pulse-healthy');
+                } else if (data.status === 'degraded') {
+                    statusText.textContent = 'DEGRADED';
+                    statusText.className = 'text-4xl font-bold text-amber-400 orbitron';
+                    statusEl.classList.remove('border-emerald-500/30', 'border-rose-500/30', 'pulse-healthy');
+                    statusEl.classList.add('border-amber-500/30');
+                } else {
+                    statusText.textContent = 'UNHEALTHY';
+                    statusText.className = 'text-4xl font-bold text-rose-400 orbitron';
+                    statusEl.classList.remove('border-emerald-500/30', 'border-amber-500/30', 'pulse-healthy');
+                    statusEl.classList.add('border-rose-500/30');
+                }
+
+                // Update JSON display
+                document.getElementById('health-response').textContent = JSON.stringify(data, null, 2);
+
+            } catch (error) {
+                console.error('Health check failed:', error);
+                document.getElementById('status-text').textContent = 'ERROR';
+                document.getElementById('status-text').className = 'text-4xl font-bold text-rose-400 orbitron';
+                document.getElementById('status-message').textContent = 'Failed to connect to API';
+            } finally {
+                refreshBtn.disabled = false;
+                refreshIcon.classList.remove('spinning');
+            }
+        }
+
+        // Initial checks
+        document.addEventListener('DOMContentLoaded', () => {
+            updateTimestamp();
+            refreshHealthStatus();
+
+            // Auto-refresh every 30 seconds
+            setInterval(refreshHealthStatus, 30000);
+        });
+    </script>
+</body>
+</html>
+

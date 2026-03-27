@@ -1,0 +1,1199 @@
+{% extends 'core/docs/base.html' %}
+{% block title %}API Service Documentation{% endblock %}
+
+{% block content %}
+<!-- Overview Section -->
+<section id="overview" class="doc-section active space-y-8">
+    <!-- Header -->
+    <div class="flex items-center justify-between">
+        <div>
+            <h1 class="orbitron text-3xl font-bold">
+                <span class="text-cyan-400">API</span> Service
+            </h1>
+            <p class="text-gray-400 mt-2">The Central Stateless Gateway for ForgeForth Africa Platform</p>
+        </div>
+        <div class="flex items-center gap-3">
+            <div class="px-3 py-2 glass-card rounded-lg">
+                <span class="text-[10px] text-gray-500 uppercase tracking-wider">Development</span>
+                <p class="mono text-xs text-emerald-400">http://localhost:9001/api/v1/</p>
+            </div>
+            <div class="px-3 py-2 glass-card rounded-lg">
+                <span class="text-[10px] text-gray-500 uppercase tracking-wider">Production</span>
+                <p class="mono text-xs text-cyan-400">https://api.forgeforthafrica.com/api/v1/</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Architecture Banner -->
+    <div class="glass-card rounded-2xl p-6 border-l-4 border-cyan-500 data-flow">
+        <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-xl bg-cyan-500/20 flex items-center justify-center shrink-0">
+                <svg class="w-6 h-6 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                </svg>
+            </div>
+            <div>
+                <h3 class="font-semibold text-lg text-white">Stateless API Gateway</h3>
+                <p class="text-gray-400 text-sm mt-1">
+                    The API Service is a fully stateless gateway. It has NO direct database access. All data operations are routed to the Data Layer service using signed requests.
+                    This ensures security, scalability, and maintainability.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Grid -->
+    <div class="grid grid-cols-4 gap-4">
+        <div class="glass-card rounded-xl p-5">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-xs text-gray-500 uppercase tracking-wider">Total Endpoints</p>
+                    <p class="text-2xl font-bold mt-1 metric-value text-cyan-400">306</p>
+                </div>
+                <div class="w-10 h-10 rounded-lg bg-cyan-500/20 flex items-center justify-center">
+                    <span class="text-cyan-400">🔌</span>
+                </div>
+            </div>
+        </div>
+        <div class="glass-card rounded-xl p-5">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-xs text-gray-500 uppercase tracking-wider">Subsystems</p>
+                    <p class="text-2xl font-bold mt-1 metric-value text-emerald-400">14</p>
+                </div>
+                <div class="w-10 h-10 rounded-lg bg-emerald-500/20 flex items-center justify-center">
+                    <span class="text-emerald-400">⚡</span>
+                </div>
+            </div>
+        </div>
+        <div class="glass-card rounded-xl p-5">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-xs text-gray-500 uppercase tracking-wider">Avg Response</p>
+                    <p class="text-2xl font-bold mt-1 metric-value text-violet-400">45ms</p>
+                </div>
+                <div class="w-10 h-10 rounded-lg bg-violet-500/20 flex items-center justify-center">
+                    <span class="text-violet-400">⏱️</span>
+                </div>
+            </div>
+        </div>
+        <div class="glass-card rounded-xl p-5">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-xs text-gray-500 uppercase tracking-wider">Uptime</p>
+                    <p class="text-2xl font-bold mt-1 metric-value text-pink-400">99.9%</p>
+                </div>
+                <div class="w-10 h-10 rounded-lg bg-pink-500/20 flex items-center justify-center">
+                    <span class="text-pink-400">📈</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Data Flow Diagram -->
+    <div class="glass-card rounded-2xl p-6">
+        <h3 class="font-semibold text-lg mb-6 flex items-center gap-2">
+            <span class="text-cyan-400">⚡</span>
+            Request Flow Architecture
+        </h3>
+        <div class="grid grid-cols-5 gap-4 items-center">
+            <div class="glass-card rounded-xl p-4 text-center pipeline-step">
+                <div class="w-12 h-12 mx-auto rounded-full bg-blue-500/20 flex items-center justify-center mb-3">
+                    <span>🌐</span>
+                </div>
+                <p class="text-xs font-medium">Client</p>
+                <p class="text-[10px] text-gray-500">Website/Portal</p>
+            </div>
+            <div class="glass-card rounded-xl p-4 text-center border-2 border-cyan-500/50 pipeline-step">
+                <div class="w-12 h-12 mx-auto rounded-full bg-cyan-500/20 flex items-center justify-center mb-3 db-icon">
+                    <span>🔌</span>
+                </div>
+                <p class="text-xs font-medium text-cyan-400">API Service</p>
+                <p class="text-[10px] text-gray-500">This Service</p>
+            </div>
+            <div class="glass-card rounded-xl p-4 text-center pipeline-step">
+                <div class="w-12 h-12 mx-auto rounded-full bg-yellow-500/20 flex items-center justify-center mb-3">
+                    <span>🔐</span>
+                </div>
+                <p class="text-xs font-medium">Signature</p>
+                <p class="text-[10px] text-gray-500">HMAC-SHA256</p>
+            </div>
+            <div class="glass-card rounded-xl p-4 text-center pipeline-step">
+                <div class="w-12 h-12 mx-auto rounded-full bg-violet-500/20 flex items-center justify-center mb-3">
+                    <span>🗄️</span>
+                </div>
+                <p class="text-xs font-medium">Data Layer</p>
+                <p class="text-[10px] text-gray-500">Database Access</p>
+            </div>
+            <div class="glass-card rounded-xl p-4 text-center">
+                <div class="w-12 h-12 mx-auto rounded-full bg-green-500/20 flex items-center justify-center mb-3">
+                    <span>💾</span>
+                </div>
+                <p class="text-xs font-medium">PostgreSQL</p>
+                <p class="text-[10px] text-gray-500">Database</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Endpoints Summary -->
+    <div class="glass-card rounded-2xl p-6">
+        <h3 class="font-semibold text-lg mb-4">API Endpoints Summary</h3>
+        <div class="grid grid-cols-2 gap-3">
+            <div class="flex items-center justify-between p-3 rounded-lg bg-white/[0.02] hover:bg-white/[0.04] transition">
+                <div class="flex items-center gap-3">
+                    <span class="text-cyan-400">🔐</span>
+                    <span class="text-sm">Authentication</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="text-xs text-gray-500 mono">/api/v1/auth/</span>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-400">17 endpoints</span>
+                </div>
+            </div>
+            <div class="flex items-center justify-between p-3 rounded-lg bg-white/[0.02] hover:bg-white/[0.04] transition">
+                <div class="flex items-center gap-3">
+                    <span class="text-emerald-400">👤</span>
+                    <span class="text-sm">Users</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="text-xs text-gray-500 mono">/api/v1/users/</span>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400">8 endpoints</span>
+                </div>
+            </div>
+            <div class="flex items-center justify-between p-3 rounded-lg bg-white/[0.02] hover:bg-white/[0.04] transition">
+                <div class="flex items-center gap-3">
+                    <span class="text-violet-400">📋</span>
+                    <span class="text-sm">Profiles</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="text-xs text-gray-500 mono">/api/v1/profiles/</span>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-violet-500/20 text-violet-400">35 endpoints</span>
+                </div>
+            </div>
+            <div class="flex items-center justify-between p-3 rounded-lg bg-white/[0.02] hover:bg-white/[0.04] transition">
+                <div class="flex items-center gap-3">
+                    <span class="text-blue-400">🏢</span>
+                    <span class="text-sm">Organizations</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="text-xs text-gray-500 mono">/api/v1/organizations/</span>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-blue-500/20 text-blue-400">40 endpoints</span>
+                </div>
+            </div>
+            <div class="flex items-center justify-between p-3 rounded-lg bg-white/[0.02] hover:bg-white/[0.04] transition">
+                <div class="flex items-center gap-3">
+                    <span class="text-amber-400">📝</span>
+                    <span class="text-sm">Applications</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="text-xs text-gray-500 mono">/api/v1/applications/</span>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-400">15 endpoints</span>
+                </div>
+            </div>
+            <div class="flex items-center justify-between p-3 rounded-lg bg-white/[0.02] hover:bg-white/[0.04] transition">
+                <div class="flex items-center gap-3">
+                    <span class="text-pink-400">🧠</span>
+                    <span class="text-sm">Intelligence</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="text-xs text-gray-500 mono">/api/v1/intelligence/</span>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-pink-500/20 text-pink-400">20 endpoints</span>
+                </div>
+            </div>
+            <div class="flex items-center justify-between p-3 rounded-lg bg-white/[0.02] hover:bg-white/[0.04] transition">
+                <div class="flex items-center gap-3">
+                    <span class="text-yellow-400">⚙️</span>
+                    <span class="text-sm">Administration</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="text-xs text-gray-500 mono">/api/v1/administration/</span>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-yellow-500/20 text-yellow-400">74 endpoints</span>
+                </div>
+            </div>
+            <div class="flex items-center justify-between p-3 rounded-lg bg-white/[0.02] hover:bg-white/[0.04] transition">
+                <div class="flex items-center gap-3">
+                    <span class="text-red-400">🛡️</span>
+                    <span class="text-sm">Security</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="text-xs text-gray-500 mono">/api/v1/security/</span>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-red-500/20 text-red-400">20 endpoints</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Health Section - Comprehensive Dashboard -->
+<section id="health" class="doc-section space-y-6">
+    <!-- Header -->
+    <div class="flex items-center justify-between">
+        <div>
+            <h1 class="orbitron text-3xl font-bold">
+                <span class="text-emerald-400">System</span> Health
+            </h1>
+            <p class="text-gray-400 mt-2">Real-time monitoring and system status</p>
+        </div>
+        <button onclick="refreshHealthStatus()" class="px-4 py-2 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 text-sm transition-all flex items-center gap-2">
+            <svg class="w-4 h-4" id="health-refresh-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+            </svg>
+            Refresh Status
+        </button>
+    </div>
+
+    <!-- Overall Status Banner -->
+    <div id="health-overall-status" class="glass-card rounded-2xl p-8 border-2 border-emerald-500/30 transition-all duration-500 pulse-healthy">
+        <div class="flex items-center justify-between">
+            <div class="flex items-center gap-6">
+                <div id="health-status-icon" class="w-20 h-20 rounded-2xl bg-emerald-500/20 flex items-center justify-center">
+                    <svg class="w-10 h-10 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                </div>
+                <div>
+                    <p class="text-xs text-gray-500 uppercase tracking-wider mb-1">System Status</p>
+                    <h2 id="health-status-text" class="text-4xl font-bold text-emerald-400 orbitron">HEALTHY</h2>
+                    <p id="health-status-message" class="text-sm text-gray-400 mt-1">All systems operational</p>
+                </div>
+            </div>
+            <div class="text-right">
+                <p class="text-xs text-gray-500 mb-1">Last checked</p>
+                <p id="health-last-check" class="mono text-lg text-white">--:--:--</p>
+                <p class="text-xs text-gray-500 mt-3">Uptime</p>
+                <p id="health-uptime" class="mono text-2xl text-cyan-400 font-semibold">--:--:--</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Stats Grid -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="glass-card rounded-xl p-5 metric-card">
+            <div class="flex items-center justify-between mb-3">
+                <span class="text-xs text-gray-500 uppercase tracking-wider">Response Time</span>
+                <span class="w-10 h-10 rounded-lg bg-cyan-500/10 flex items-center justify-center">
+                    <svg class="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                    </svg>
+                </span>
+            </div>
+            <p id="health-response-time" class="text-3xl font-bold">--</p>
+            <p class="text-xs text-gray-500 mt-1">milliseconds</p>
+        </div>
+
+        <div class="glass-card rounded-xl p-5 metric-card">
+            <div class="flex items-center justify-between mb-3">
+                <span class="text-xs text-gray-500 uppercase tracking-wider">Active Connections</span>
+                <span class="w-10 h-10 rounded-lg bg-emerald-500/10 flex items-center justify-center">
+                    <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+                    </svg>
+                </span>
+            </div>
+            <p id="health-connections" class="text-3xl font-bold">--</p>
+            <p class="text-xs text-gray-500 mt-1">concurrent</p>
+        </div>
+
+        <div class="glass-card rounded-xl p-5 metric-card">
+            <div class="flex items-center justify-between mb-3">
+                <span class="text-xs text-gray-500 uppercase tracking-wider">Requests/min</span>
+                <span class="w-10 h-10 rounded-lg bg-violet-500/10 flex items-center justify-center">
+                    <svg class="w-5 h-5 text-violet-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                    </svg>
+                </span>
+            </div>
+            <p id="health-throughput" class="text-3xl font-bold">--</p>
+            <p class="text-xs text-gray-500 mt-1">throughput</p>
+        </div>
+
+        <div class="glass-card rounded-xl p-5 metric-card">
+            <div class="flex items-center justify-between mb-3">
+                <span class="text-xs text-gray-500 uppercase tracking-wider">Error Rate</span>
+                <span class="w-10 h-10 rounded-lg bg-rose-500/10 flex items-center justify-center">
+                    <svg class="w-5 h-5 text-rose-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                </span>
+            </div>
+            <p id="health-error-rate" class="text-3xl font-bold">--</p>
+            <p class="text-xs text-gray-500 mt-1">percentage</p>
+        </div>
+    </div>
+
+    <!-- Components Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Data Layer Connection -->
+        <div class="glass-card rounded-xl p-5" id="datalayer-health-card">
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-lg bg-cyan-500/10 flex items-center justify-center">
+                        <svg class="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold">Data Layer</h3>
+                        <p class="text-xs text-gray-500">Database Gateway</p>
+                    </div>
+                </div>
+                <div id="datalayer-status" class="flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span class="text-xs text-emerald-400">Connected</span>
+                </div>
+            </div>
+            <div class="space-y-3">
+                <div class="flex justify-between text-sm">
+                    <span class="text-gray-500">Latency</span>
+                    <span id="datalayer-latency" class="mono">-- ms</span>
+                </div>
+                <div class="flex justify-between text-sm">
+                    <span class="text-gray-500">Requests</span>
+                    <span id="datalayer-requests" class="mono">--</span>
+                </div>
+                <div class="flex justify-between text-sm">
+                    <span class="text-gray-500">Signed</span>
+                    <span id="datalayer-signed" class="mono text-emerald-400">✓</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cache Health -->
+        <div class="glass-card rounded-xl p-5" id="cache-health-card">
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-lg bg-amber-500/10 flex items-center justify-center">
+                        <svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold">Cache</h3>
+                        <p class="text-xs text-gray-500">Local Memory</p>
+                    </div>
+                </div>
+                <div id="cache-status" class="flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span class="text-xs text-emerald-400">Active</span>
+                </div>
+            </div>
+            <div class="space-y-3">
+                <div class="flex justify-between text-sm">
+                    <span class="text-gray-500">Hit Rate</span>
+                    <span id="cache-hit-rate" class="mono">--%</span>
+                </div>
+                <div class="flex justify-between text-sm">
+                    <span class="text-gray-500">Memory Used</span>
+                    <span id="cache-memory" class="mono">-- MB</span>
+                </div>
+                <div class="flex justify-between text-sm">
+                    <span class="text-gray-500">Keys</span>
+                    <span id="cache-keys" class="mono">--</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Signature Service -->
+        <div class="glass-card rounded-xl p-5" id="signature-health-card">
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-lg bg-violet-500/10 flex items-center justify-center">
+                        <svg class="w-5 h-5 text-violet-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold">Signature</h3>
+                        <p class="text-xs text-gray-500">HMAC-SHA256</p>
+                    </div>
+                </div>
+                <div id="signature-status" class="flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span class="text-xs text-emerald-400">Active</span>
+                </div>
+            </div>
+            <div class="space-y-3">
+                <div class="flex justify-between text-sm">
+                    <span class="text-gray-500">Verified</span>
+                    <span id="sig-verified" class="mono text-emerald-400">--</span>
+                </div>
+                <div class="flex justify-between text-sm">
+                    <span class="text-gray-500">Rejected</span>
+                    <span id="sig-rejected" class="mono text-rose-400">--</span>
+                </div>
+                <div class="flex justify-between text-sm">
+                    <span class="text-gray-500">Algorithm</span>
+                    <span class="mono text-cyan-400">SHA256</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- API Endpoints Health -->
+    <div class="glass-card rounded-xl p-6">
+        <div class="flex items-center justify-between mb-6">
+            <h3 class="font-semibold text-lg flex items-center gap-2">
+                <span class="text-cyan-400">🔌</span>
+                API Subsystems
+            </h3>
+            <div class="flex items-center gap-4 text-xs">
+                <span class="flex items-center gap-1">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Healthy
+                </span>
+                <span class="flex items-center gap-1">
+                    <span class="w-2 h-2 rounded-full bg-amber-400"></span> Degraded
+                </span>
+                <span class="flex items-center gap-1">
+                    <span class="w-2 h-2 rounded-full bg-rose-400"></span> Down
+                </span>
+            </div>
+        </div>
+
+        <div id="subsystems-grid" class="grid grid-cols-2 md:grid-cols-4 gap-3">
+            <!-- Authentication -->
+            <div class="p-3 rounded-lg bg-white/[0.02] hover:bg-white/[0.04] transition border border-emerald-500/20">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-sm font-medium">Auth</span>
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                </div>
+                <p class="text-xs text-gray-500">17 endpoints</p>
+                <p class="text-[10px] text-emerald-400 mono mt-1">12ms avg</p>
+            </div>
+            <!-- Users -->
+            <div class="p-3 rounded-lg bg-white/[0.02] hover:bg-white/[0.04] transition border border-emerald-500/20">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-sm font-medium">Users</span>
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                </div>
+                <p class="text-xs text-gray-500">8 endpoints</p>
+                <p class="text-[10px] text-emerald-400 mono mt-1">8ms avg</p>
+            </div>
+            <!-- Profiles -->
+            <div class="p-3 rounded-lg bg-white/[0.02] hover:bg-white/[0.04] transition border border-emerald-500/20">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-sm font-medium">Profiles</span>
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                </div>
+                <p class="text-xs text-gray-500">35 endpoints</p>
+                <p class="text-[10px] text-emerald-400 mono mt-1">15ms avg</p>
+            </div>
+            <!-- Organizations -->
+            <div class="p-3 rounded-lg bg-white/[0.02] hover:bg-white/[0.04] transition border border-emerald-500/20">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-sm font-medium">Organizations</span>
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                </div>
+                <p class="text-xs text-gray-500">40 endpoints</p>
+                <p class="text-[10px] text-emerald-400 mono mt-1">18ms avg</p>
+            </div>
+            <!-- Applications -->
+            <div class="p-3 rounded-lg bg-white/[0.02] hover:bg-white/[0.04] transition border border-emerald-500/20">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-sm font-medium">Applications</span>
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                </div>
+                <p class="text-xs text-gray-500">15 endpoints</p>
+                <p class="text-[10px] text-emerald-400 mono mt-1">14ms avg</p>
+            </div>
+            <!-- Intelligence -->
+            <div class="p-3 rounded-lg bg-white/[0.02] hover:bg-white/[0.04] transition border border-emerald-500/20">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-sm font-medium">Intelligence</span>
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                </div>
+                <p class="text-xs text-gray-500">20 endpoints</p>
+                <p class="text-[10px] text-emerald-400 mono mt-1">45ms avg</p>
+            </div>
+            <!-- Matching -->
+            <div class="p-3 rounded-lg bg-white/[0.02] hover:bg-white/[0.04] transition border border-emerald-500/20">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-sm font-medium">Matching</span>
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                </div>
+                <p class="text-xs text-gray-500">10 endpoints</p>
+                <p class="text-[10px] text-emerald-400 mono mt-1">32ms avg</p>
+            </div>
+            <!-- Communications -->
+            <div class="p-3 rounded-lg bg-white/[0.02] hover:bg-white/[0.04] transition border border-emerald-500/20">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-sm font-medium">Communications</span>
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                </div>
+                <p class="text-xs text-gray-500">15 endpoints</p>
+                <p class="text-[10px] text-emerald-400 mono mt-1">22ms avg</p>
+            </div>
+            <!-- Media -->
+            <div class="p-3 rounded-lg bg-white/[0.02] hover:bg-white/[0.04] transition border border-emerald-500/20">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-sm font-medium">Media</span>
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                </div>
+                <p class="text-xs text-gray-500">15 endpoints</p>
+                <p class="text-[10px] text-emerald-400 mono mt-1">85ms avg</p>
+            </div>
+            <!-- Storage -->
+            <div class="p-3 rounded-lg bg-white/[0.02] hover:bg-white/[0.04] transition border border-emerald-500/20">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-sm font-medium">Storage</span>
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                </div>
+                <p class="text-xs text-gray-500">15 endpoints</p>
+                <p class="text-[10px] text-emerald-400 mono mt-1">65ms avg</p>
+            </div>
+            <!-- Administration -->
+            <div class="p-3 rounded-lg bg-white/[0.02] hover:bg-white/[0.04] transition border border-emerald-500/20">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-sm font-medium">Administration</span>
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                </div>
+                <p class="text-xs text-gray-500">74 endpoints</p>
+                <p class="text-[10px] text-emerald-400 mono mt-1">25ms avg</p>
+            </div>
+            <!-- Analytics -->
+            <div class="p-3 rounded-lg bg-white/[0.02] hover:bg-white/[0.04] transition border border-emerald-500/20">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-sm font-medium">Analytics</span>
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                </div>
+                <p class="text-xs text-gray-500">20 endpoints</p>
+                <p class="text-[10px] text-emerald-400 mono mt-1">35ms avg</p>
+            </div>
+            <!-- Security -->
+            <div class="p-3 rounded-lg bg-white/[0.02] hover:bg-white/[0.04] transition border border-emerald-500/20">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-sm font-medium">Security</span>
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                </div>
+                <p class="text-xs text-gray-500">20 endpoints</p>
+                <p class="text-[10px] text-emerald-400 mono mt-1">10ms avg</p>
+            </div>
+            <!-- Partners -->
+            <div class="p-3 rounded-lg bg-white/[0.02] hover:bg-white/[0.04] transition border border-emerald-500/20">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-sm font-medium">Partners</span>
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                </div>
+                <p class="text-xs text-gray-500">25 endpoints</p>
+                <p class="text-[10px] text-emerald-400 mono mt-1">18ms avg</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Activity & Logs -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Recent Requests -->
+        <div class="glass-card rounded-xl p-6">
+            <h3 class="font-semibold mb-4 flex items-center gap-2">
+                <span>📊</span>
+                Recent Requests
+            </h3>
+            <div id="recent-requests" class="space-y-2 max-h-64 overflow-y-auto">
+                <div class="flex items-center justify-between p-2 rounded bg-white/[0.02]">
+                    <div class="flex items-center gap-2">
+                        <span class="px-1.5 py-0.5 rounded text-[10px] font-bold method-post">POST</span>
+                        <span class="text-xs text-gray-400 mono">/api/v1/auth/login/</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-[10px] text-emerald-400">200</span>
+                        <span class="text-[10px] text-gray-500">12ms</span>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between p-2 rounded bg-white/[0.02]">
+                    <div class="flex items-center gap-2">
+                        <span class="px-1.5 py-0.5 rounded text-[10px] font-bold method-get">GET</span>
+                        <span class="text-xs text-gray-400 mono">/api/v1/profiles/me/</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-[10px] text-emerald-400">200</span>
+                        <span class="text-[10px] text-gray-500">8ms</span>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between p-2 rounded bg-white/[0.02]">
+                    <div class="flex items-center gap-2">
+                        <span class="px-1.5 py-0.5 rounded text-[10px] font-bold method-get">GET</span>
+                        <span class="text-xs text-gray-400 mono">/api/v1/organizations/opportunities/</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-[10px] text-emerald-400">200</span>
+                        <span class="text-[10px] text-gray-500">25ms</span>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between p-2 rounded bg-white/[0.02]">
+                    <div class="flex items-center gap-2">
+                        <span class="px-1.5 py-0.5 rounded text-[10px] font-bold method-post">POST</span>
+                        <span class="text-xs text-gray-400 mono">/api/v1/applications/</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-[10px] text-emerald-400">201</span>
+                        <span class="text-[10px] text-gray-500">45ms</span>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between p-2 rounded bg-white/[0.02]">
+                    <div class="flex items-center gap-2">
+                        <span class="px-1.5 py-0.5 rounded text-[10px] font-bold method-patch">PATCH</span>
+                        <span class="text-xs text-gray-400 mono">/api/v1/users/me/</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-[10px] text-emerald-400">200</span>
+                        <span class="text-[10px] text-gray-500">18ms</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Error Logs -->
+        <div class="glass-card rounded-xl p-6">
+            <h3 class="font-semibold mb-4 flex items-center gap-2">
+                <span>⚠️</span>
+                Recent Errors
+            </h3>
+            <div id="error-logs" class="space-y-2 max-h-64 overflow-y-auto">
+                <div class="text-center text-gray-500 text-sm py-8">
+                    <svg class="w-8 h-8 mx-auto mb-2 text-emerald-400/50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                    No errors in the last hour
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Health Check Endpoint Info -->
+    <div class="glass-card rounded-xl p-6">
+        <h3 class="font-semibold mb-4 flex items-center gap-2">
+            <span>🔍</span>
+            Health Check Endpoint
+        </h3>
+        <div class="grid grid-cols-2 gap-4">
+            <div>
+                <h4 class="text-xs font-medium text-gray-400 mb-2">Endpoint</h4>
+                <div class="flex items-center gap-2 mb-4">
+                    <span class="px-2 py-1 rounded text-xs font-bold method-get">GET</span>
+                    <code class="mono text-sm text-gray-300">/api/health/</code>
+                </div>
+                <h4 class="text-xs font-medium text-gray-400 mb-2">Response</h4>
+                <div class="code-block">
+                    <pre class="mono text-xs">{
+  "status": "healthy",
+  "timestamp": "2026-03-24T10:30:00Z",
+  "version": "1.0.0",
+  "components": {
+    "data_layer": "healthy",
+    "cache": "healthy",
+    "signature": "active"
+  },
+  "metrics": {
+    "response_time_ms": 45,
+    "active_connections": 12,
+    "requests_per_min": 150
+  }
+}</pre>
+                </div>
+            </div>
+            <div class="try-panel p-4">
+                <h4 class="text-xs font-medium text-gray-400 mb-2">Try it out</h4>
+                <button onclick="tryEndpoint('GET', '/api/health/')" class="w-full px-4 py-2 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/30 text-emerald-400 text-sm transition">
+                    Check Health Status
+                </button>
+                <div id="result--api-health-" class="mt-4 max-h-48 overflow-auto"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Authentication Section -->
+<section id="auth" class="doc-section space-y-6">
+    <div>
+        <h1 class="orbitron text-3xl font-bold">
+            <span class="text-cyan-400">🔐 Authentication</span>
+        </h1>
+        <p class="text-gray-400 mt-2">User authentication, registration, and session management</p>
+    </div>
+
+    <!-- Register Endpoint -->
+    <div class="glass-card rounded-xl p-6">
+        <div class="flex items-start justify-between mb-4">
+            <div class="flex items-center gap-3">
+                <span class="px-2 py-1 rounded text-xs font-bold method-post">POST</span>
+                <code class="mono text-sm text-gray-300">/api/v1/auth/register/</code>
+            </div>
+            <span class="text-xs text-gray-500">Public</span>
+        </div>
+        <p class="text-sm text-gray-400 mb-4">Register a new user account</p>
+
+        <div class="grid grid-cols-2 gap-4">
+            <div>
+                <h4 class="text-xs font-medium text-gray-400 mb-2">Request Body</h4>
+                <div class="code-block">
+                    <pre class="mono text-xs">{
+  "email": "user@example.com",
+  "password": "SecurePass123!",
+  "first_name": "John",
+  "last_name": "Doe",
+  "phone": "+27123456789",
+  "country": "ZA"
+}</pre>
+                </div>
+            </div>
+            <div class="try-panel p-4">
+                <h4 class="text-xs font-medium text-gray-400 mb-2">Try it out</h4>
+                <textarea id="auth-register-body" class="h-32 mono text-xs" placeholder='{"email": "test@example.com", "password": "Test123!"}'></textarea>
+                <button onclick="tryEndpoint('POST', '/api/v1/auth/register/', 'auth-register-body')" class="mt-2 px-3 py-1.5 rounded bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-400 text-xs transition">
+                    Send Request
+                </button>
+                <div id="result--api-v1-auth-register-" class="mt-3 max-h-40 overflow-auto"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Endpoint -->
+    <div class="glass-card rounded-xl p-6">
+        <div class="flex items-start justify-between mb-4">
+            <div class="flex items-center gap-3">
+                <span class="px-2 py-1 rounded text-xs font-bold method-post">POST</span>
+                <code class="mono text-sm text-gray-300">/api/v1/auth/login/</code>
+            </div>
+            <span class="text-xs text-gray-500">Public</span>
+        </div>
+        <p class="text-sm text-gray-400 mb-4">Authenticate user and obtain tokens</p>
+
+        <div class="grid grid-cols-2 gap-4">
+            <div>
+                <h4 class="text-xs font-medium text-gray-400 mb-2">Request Body</h4>
+                <div class="code-block">
+                    <pre class="mono text-xs">{
+  "email": "user@example.com",
+  "password": "SecurePass123!"
+}</pre>
+                </div>
+                <h4 class="text-xs font-medium text-gray-400 mt-4 mb-2">Response</h4>
+                <div class="code-block">
+                    <pre class="mono text-xs">{
+  "success": true,
+  "tokens": {
+    "access": "eyJ...",
+    "refresh": "eyJ..."
+  },
+  "user": {
+    "id": "uuid",
+    "email": "user@example.com"
+  }
+}</pre>
+                </div>
+            </div>
+            <div class="try-panel p-4">
+                <h4 class="text-xs font-medium text-gray-400 mb-2">Try it out</h4>
+                <textarea id="auth-login-body" class="h-24 mono text-xs" placeholder='{"email": "test@example.com", "password": "Test123!"}'></textarea>
+                <button onclick="tryEndpoint('POST', '/api/v1/auth/login/', 'auth-login-body')" class="mt-2 px-3 py-1.5 rounded bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-400 text-xs transition">
+                    Send Request
+                </button>
+                <div id="result--api-v1-auth-login-" class="mt-3 max-h-40 overflow-auto"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- More Auth Endpoints List -->
+    <div class="glass-card rounded-xl p-6">
+        <h3 class="font-medium mb-4">Other Authentication Endpoints</h3>
+        <div class="space-y-2">
+            <div class="endpoint-row flex items-center gap-3 p-2 rounded">
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold method-post">POST</span>
+                <code class="mono text-xs text-gray-300">/api/v1/auth/verify-email/</code>
+                <span class="text-xs text-gray-500 ml-auto">Verify email with token</span>
+            </div>
+            <div class="endpoint-row flex items-center gap-3 p-2 rounded">
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold method-post">POST</span>
+                <code class="mono text-xs text-gray-300">/api/v1/auth/resend-verification/</code>
+                <span class="text-xs text-gray-500 ml-auto">Resend verification email</span>
+            </div>
+            <div class="endpoint-row flex items-center gap-3 p-2 rounded">
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold method-post">POST</span>
+                <code class="mono text-xs text-gray-300">/api/v1/auth/password/reset/</code>
+                <span class="text-xs text-gray-500 ml-auto">Request password reset</span>
+            </div>
+            <div class="endpoint-row flex items-center gap-3 p-2 rounded">
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold method-post">POST</span>
+                <code class="mono text-xs text-gray-300">/api/v1/auth/password/reset/confirm/</code>
+                <span class="text-xs text-gray-500 ml-auto">Confirm password reset</span>
+            </div>
+            <div class="endpoint-row flex items-center gap-3 p-2 rounded">
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold method-post">POST</span>
+                <code class="mono text-xs text-gray-300">/api/v1/auth/token/refresh/</code>
+                <span class="text-xs text-gray-500 ml-auto">Refresh access token</span>
+            </div>
+            <div class="endpoint-row flex items-center gap-3 p-2 rounded">
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold method-post">POST</span>
+                <code class="mono text-xs text-gray-300">/api/v1/auth/logout/</code>
+                <span class="text-xs text-gray-500 ml-auto">Logout and blacklist tokens</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Users Section -->
+<section id="users" class="doc-section space-y-6">
+    <div>
+        <h1 class="orbitron text-3xl font-bold">
+            <span class="text-emerald-400">👤 Users</span>
+        </h1>
+        <p class="text-gray-400 mt-2">User account management</p>
+    </div>
+
+    <div class="glass-card rounded-xl p-6">
+        <h3 class="font-medium mb-4">User Endpoints</h3>
+        <div class="space-y-2">
+            <div class="endpoint-row flex items-center gap-3 p-2 rounded">
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold method-get">GET</span>
+                <code class="mono text-xs text-gray-300">/api/v1/users/me/</code>
+                <span class="text-xs text-gray-500 ml-auto">Get current user profile</span>
+            </div>
+            <div class="endpoint-row flex items-center gap-3 p-2 rounded">
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold method-patch">PATCH</span>
+                <code class="mono text-xs text-gray-300">/api/v1/users/me/</code>
+                <span class="text-xs text-gray-500 ml-auto">Update current user</span>
+            </div>
+            <div class="endpoint-row flex items-center gap-3 p-2 rounded">
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold method-post">POST</span>
+                <code class="mono text-xs text-gray-300">/api/v1/users/change-password/</code>
+                <span class="text-xs text-gray-500 ml-auto">Change password</span>
+            </div>
+            <div class="endpoint-row flex items-center gap-3 p-2 rounded">
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold method-delete">DELETE</span>
+                <code class="mono text-xs text-gray-300">/api/v1/users/me/</code>
+                <span class="text-xs text-gray-500 ml-auto">Delete account</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Profiles Section -->
+<section id="profiles" class="doc-section space-y-6">
+    <div>
+        <h1 class="orbitron text-3xl font-bold">
+            <span class="text-violet-400">📋 Profiles</span>
+        </h1>
+        <p class="text-gray-400 mt-2">Talent profiles, skills, education, and experience management</p>
+    </div>
+
+    <div class="glass-card rounded-xl p-6">
+        <h3 class="font-medium mb-4">Profile Endpoints (35 total)</h3>
+        <div class="space-y-2">
+            <div class="endpoint-row flex items-center gap-3 p-2 rounded">
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold method-get">GET</span>
+                <code class="mono text-xs text-gray-300">/api/v1/profiles/</code>
+                <span class="text-xs text-gray-500 ml-auto">List all profiles</span>
+            </div>
+            <div class="endpoint-row flex items-center gap-3 p-2 rounded">
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold method-get">GET</span>
+                <code class="mono text-xs text-gray-300">/api/v1/profiles/me/</code>
+                <span class="text-xs text-gray-500 ml-auto">Get my profile</span>
+            </div>
+            <div class="endpoint-row flex items-center gap-3 p-2 rounded">
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold method-patch">PATCH</span>
+                <code class="mono text-xs text-gray-300">/api/v1/profiles/me/</code>
+                <span class="text-xs text-gray-500 ml-auto">Update my profile</span>
+            </div>
+            <div class="endpoint-row flex items-center gap-3 p-2 rounded">
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold method-get">GET</span>
+                <code class="mono text-xs text-gray-300">/api/v1/profiles/skills/</code>
+                <span class="text-xs text-gray-500 ml-auto">List available skills</span>
+            </div>
+            <div class="endpoint-row flex items-center gap-3 p-2 rounded">
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold method-post">POST</span>
+                <code class="mono text-xs text-gray-300">/api/v1/profiles/education/</code>
+                <span class="text-xs text-gray-500 ml-auto">Add education</span>
+            </div>
+            <div class="endpoint-row flex items-center gap-3 p-2 rounded">
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold method-post">POST</span>
+                <code class="mono text-xs text-gray-300">/api/v1/profiles/experience/</code>
+                <span class="text-xs text-gray-500 ml-auto">Add work experience</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Organizations Section -->
+<section id="organizations" class="doc-section space-y-6">
+    <div>
+        <h1 class="orbitron text-3xl font-bold">
+            <span class="text-blue-400">🏢 Organizations</span>
+        </h1>
+        <p class="text-gray-400 mt-2">Organization and opportunity management</p>
+    </div>
+
+    <div class="glass-card rounded-xl p-6">
+        <h3 class="font-medium mb-4">Organization Endpoints (40 total)</h3>
+        <div class="space-y-2">
+            <div class="endpoint-row flex items-center gap-3 p-2 rounded">
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold method-get">GET</span>
+                <code class="mono text-xs text-gray-300">/api/v1/organizations/</code>
+                <span class="text-xs text-gray-500 ml-auto">List organizations</span>
+            </div>
+            <div class="endpoint-row flex items-center gap-3 p-2 rounded">
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold method-post">POST</span>
+                <code class="mono text-xs text-gray-300">/api/v1/organizations/</code>
+                <span class="text-xs text-gray-500 ml-auto">Create organization</span>
+            </div>
+            <div class="endpoint-row flex items-center gap-3 p-2 rounded">
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold method-get">GET</span>
+                <code class="mono text-xs text-gray-300">/api/v1/organizations/opportunities/</code>
+                <span class="text-xs text-gray-500 ml-auto">List opportunities</span>
+            </div>
+            <div class="endpoint-row flex items-center gap-3 p-2 rounded">
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold method-post">POST</span>
+                <code class="mono text-xs text-gray-300">/api/v1/organizations/opportunities/</code>
+                <span class="text-xs text-gray-500 ml-auto">Create opportunity</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Applications Section -->
+<section id="applications" class="doc-section space-y-6">
+    <div>
+        <h1 class="orbitron text-3xl font-bold">
+            <span class="text-amber-400">📝 Applications</span>
+        </h1>
+        <p class="text-gray-400 mt-2">Job applications and interview management</p>
+    </div>
+
+    <div class="glass-card rounded-xl p-6">
+        <h3 class="font-medium mb-4">Application Endpoints (15 total)</h3>
+        <div class="space-y-2">
+            <div class="endpoint-row flex items-center gap-3 p-2 rounded">
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold method-get">GET</span>
+                <code class="mono text-xs text-gray-300">/api/v1/applications/</code>
+                <span class="text-xs text-gray-500 ml-auto">List applications</span>
+            </div>
+            <div class="endpoint-row flex items-center gap-3 p-2 rounded">
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold method-post">POST</span>
+                <code class="mono text-xs text-gray-300">/api/v1/applications/</code>
+                <span class="text-xs text-gray-500 ml-auto">Submit application</span>
+            </div>
+            <div class="endpoint-row flex items-center gap-3 p-2 rounded">
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold method-post">POST</span>
+                <code class="mono text-xs text-gray-300">/api/v1/applications/{id}/withdraw/</code>
+                <span class="text-xs text-gray-500 ml-auto">Withdraw application</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Intelligence Section -->
+<section id="intelligence" class="doc-section space-y-6">
+    <div>
+        <h1 class="orbitron text-3xl font-bold">
+            <span class="text-pink-400">🧠 Intelligence</span>
+        </h1>
+        <p class="text-gray-400 mt-2">CV parsing, skill extraction, and talent scoring</p>
+    </div>
+
+    <div class="glass-card rounded-xl p-6">
+        <h3 class="font-medium mb-4">Intelligence Endpoints (20 total)</h3>
+        <div class="space-y-2">
+            <div class="endpoint-row flex items-center gap-3 p-2 rounded">
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold method-post">POST</span>
+                <code class="mono text-xs text-gray-300">/api/v1/intelligence/parse-cv/</code>
+                <span class="text-xs text-gray-500 ml-auto">Parse CV document</span>
+            </div>
+            <div class="endpoint-row flex items-center gap-3 p-2 rounded">
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold method-post">POST</span>
+                <code class="mono text-xs text-gray-300">/api/v1/intelligence/extract-skills/</code>
+                <span class="text-xs text-gray-500 ml-auto">Extract skills from text</span>
+            </div>
+            <div class="endpoint-row flex items-center gap-3 p-2 rounded">
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold method-get">GET</span>
+                <code class="mono text-xs text-gray-300">/api/v1/intelligence/talent-score/{id}/</code>
+                <span class="text-xs text-gray-500 ml-auto">Get talent score</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Matching Section -->
+<section id="matching" class="doc-section space-y-6">
+    <div>
+        <h1 class="orbitron text-3xl font-bold">
+            <span class="text-teal-400">🎯 Matching</span>
+        </h1>
+        <p class="text-gray-400 mt-2">Talent-opportunity matching and recommendations</p>
+    </div>
+
+    <div class="glass-card rounded-xl p-6">
+        <h3 class="font-medium mb-4">Matching Endpoints (10 total)</h3>
+        <div class="space-y-2">
+            <div class="endpoint-row flex items-center gap-3 p-2 rounded">
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold method-get">GET</span>
+                <code class="mono text-xs text-gray-300">/api/v1/matching/recommendations/</code>
+                <span class="text-xs text-gray-500 ml-auto">Get recommendations</span>
+            </div>
+            <div class="endpoint-row flex items-center gap-3 p-2 rounded">
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold method-post">POST</span>
+                <code class="mono text-xs text-gray-300">/api/v1/matching/calculate/</code>
+                <span class="text-xs text-gray-500 ml-auto">Calculate match score</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Communications Section -->
+<section id="communications" class="doc-section space-y-6">
+    <div>
+        <h1 class="orbitron text-3xl font-bold">
+            <span class="text-indigo-400">💬 Communications</span>
+        </h1>
+        <p class="text-gray-400 mt-2">Notifications, messages, and email management</p>
+    </div>
+
+    <div class="glass-card rounded-xl p-6">
+        <h3 class="font-medium mb-4">Communication Endpoints (15 total)</h3>
+        <div class="space-y-2">
+            <div class="endpoint-row flex items-center gap-3 p-2 rounded">
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold method-get">GET</span>
+                <code class="mono text-xs text-gray-300">/api/v1/communications/notifications/</code>
+                <span class="text-xs text-gray-500 ml-auto">Get notifications</span>
+            </div>
+            <div class="endpoint-row flex items-center gap-3 p-2 rounded">
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold method-post">POST</span>
+                <code class="mono text-xs text-gray-300">/api/v1/communications/send-email/</code>
+                <span class="text-xs text-gray-500 ml-auto">Send email</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Media Section -->
+<section id="media" class="doc-section space-y-6">
+    <div>
+        <h1 class="orbitron text-3xl font-bold">
+            <span class="text-rose-400">🖼️ Media</span>
+        </h1>
+        <p class="text-gray-400 mt-2">File uploads and media processing</p>
+    </div>
+
+    <div class="glass-card rounded-xl p-6">
+        <h3 class="font-medium mb-4">Media Endpoints (15 total)</h3>
+        <div class="space-y-2">
+            <div class="endpoint-row flex items-center gap-3 p-2 rounded">
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold method-post">POST</span>
+                <code class="mono text-xs text-gray-300">/api/v1/media/upload/</code>
+                <span class="text-xs text-gray-500 ml-auto">Upload file</span>
+            </div>
+            <div class="endpoint-row flex items-center gap-3 p-2 rounded">
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold method-get">GET</span>
+                <code class="mono text-xs text-gray-300">/api/v1/media/{id}/</code>
+                <span class="text-xs text-gray-500 ml-auto">Get file</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Storage Section -->
+<section id="storage" class="doc-section space-y-6">
+    <div>
+        <h1 class="orbitron text-3xl font-bold">
+            <span class="text-orange-400">💾 Storage</span>
+        </h1>
+        <p class="text-gray-400 mt-2">Secure file storage service</p>
+    </div>
+
+    <div class="glass-card rounded-xl p-6">
+        <h3 class="font-medium mb-4">Storage Endpoints (15 total)</h3>
+        <div class="space-y-2">
+            <div class="endpoint-row flex items-center gap-3 p-2 rounded">
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold method-post">POST</span>
+                <code class="mono text-xs text-gray-300">/api/v1/storage/store/</code>
+                <span class="text-xs text-gray-500 ml-auto">Store file</span>
+            </div>
+            <div class="endpoint-row flex items-center gap-3 p-2 rounded">
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold method-get">GET</span>
+                <code class="mono text-xs text-gray-300">/api/v1/storage/retrieve/{id}/</code>
+                <span class="text-xs text-gray-500 ml-auto">Retrieve file</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Administration Section -->
+<section id="administration" class="doc-section space-y-6">
+    <div>
+        <h1 class="orbitron text-3xl font-bold">
+            <span class="text-yellow-400">⚙️ Administration</span>
+        </h1>
+        <p class="text-gray-400 mt-2">Platform administration and management</p>
+    </div>
+
+    <div class="glass-card rounded-xl p-6">
+        <h3 class="font-medium mb-4">Administration Endpoints (74 total)</h3>
+        <div class="space-y-2">
+            <div class="endpoint-row flex items-center gap-3 p-2 rounded">
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold method-get">GET</span>
+                <code class="mono text-xs text-gray-300">/api/v1/administration/dashboard/</code>
+                <span class="text-xs text-gray-500 ml-auto">Admin dashboard stats</span>
+            </div>
+            <div class="endpoint-row flex items-center gap-3 p-2 rounded">
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold method-get">GET</span>
+                <code class="mono text-xs text-gray-300">/api/v1/administration/users/</code>
+                <span class="text-xs text-gray-500 ml-auto">Manage users</span>
+            </div>
+            <div class="endpoint-row flex items-center gap-3 p-2 rounded">
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold method-get">GET</span>
+                <code class="mono text-xs text-gray-300">/api/v1/administration/audit-logs/</code>
+                <span class="text-xs text-gray-500 ml-auto">View audit logs</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Analytics Section -->
+<section id="analytics" class="doc-section space-y-6">
+    <div>
+        <h1 class="orbitron text-3xl font-bold">
+            <span class="text-lime-400">📊 Analytics</span>
+        </h1>
+        <p class="text-gray-400 mt-2">Platform analytics and reporting</p>
+    </div>
+
+    <div class="glass-card rounded-xl p-6">
+        <h3 class="font-medium mb-4">Analytics Endpoints (20 total)</h3>
+        <div class="space-y-2">
+            <div class="endpoint-row flex items-center gap-3 p-2 rounded">
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold method-get">GET</span>
+                <code class="mono text-xs text-gray-300">/api/v1/analytics/overview/</code>
+                <span class="text-xs text-gray-500 ml-auto">Platform overview</span>
+            </div>
+            <div class="endpoint-row flex items-center gap-3 p-2 rounded">
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold method-get">GET</span>
+                <code class="mono text-xs text-gray-300">/api/v1/analytics/reports/</code>
+                <span class="text-xs text-gray-500 ml-auto">Generate reports</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Security Section -->
+<section id="security" class="doc-section space-y-6">
+    <div>
+        <h1 class="orbitron text-3xl font-bold">
+            <span class="text-red-400">🛡️ Security</span>
+        </h1>
+        <p class="text-gray-400 mt-2">Security events, audit logs, and compliance</p>
+    </div>
+
+    <div class="glass-card rounded-xl p-6">
+        <h3 class="font-medium mb-4">Security Endpoints (20 total)</h3>
+        <div class="space-y-2">
+            <div class="endpoint-row flex items-center gap-3 p-2 rounded">
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold method-get">GET</span>
+                <code class="mono text-xs text-gray-300">/api/v1/security/events/</code>
+                <span class="text-xs text-gray-500 ml-auto">Security events</span>
+            </div>
+            <div class="endpoint-row flex items-center gap-3 p-2 rounded">
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold method-get">GET</span>
+                <code class="mono text-xs text-gray-300">/api/v1/security/blocked-ips/</code>
+                <span class="text-xs text-gray-500 ml-auto">Blocked IPs</span>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+

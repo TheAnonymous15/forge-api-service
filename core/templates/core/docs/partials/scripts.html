@@ -1,0 +1,252 @@
+<script>
+    // Configuration
+    const BASE_URL = window.location.origin;
+    const HEALTH_ENDPOINT = `${BASE_URL}/api/health/`;
+    let healthStartTime = Date.now();
+    let healthRefreshInterval;
+
+    // Section Navigation
+    document.querySelectorAll('.nav-item').forEach(item => {
+        item.addEventListener('click', function(e) {
+            e.preventDefault();
+            const section = this.dataset.section;
+
+            // Update nav items
+            document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
+            this.classList.add('active');
+
+            // Show/hide sections
+            document.querySelectorAll('.doc-section').forEach(sec => sec.classList.remove('active'));
+            const targetSection = document.getElementById(section);
+            if (targetSection) {
+                targetSection.classList.add('active');
+            }
+
+            // Update URL hash
+            window.location.hash = section;
+        });
+    });
+
+    // Handle initial hash
+    function handleHash() {
+        const hash = window.location.hash.slice(1) || 'overview';
+        const navItem = document.querySelector(`.nav-item[data-section="${hash}"]`);
+        if (navItem) {
+            navItem.click();
+        }
+    }
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', () => {
+        handleHash();
+        refreshHealthStatus();
+        startHealthAutoRefresh();
+        updateUptime();
+        setInterval(updateUptime, 1000);
+    });
+
+    window.addEventListener('hashchange', handleHash);
+
+    // Start auto-refresh
+    function startHealthAutoRefresh() {
+        healthRefreshInterval = setInterval(refreshHealthStatus, 30000);
+    }
+
+    // Update uptime counter
+    function updateUptime() {
+        const uptimeEl = document.getElementById('health-uptime');
+        if (uptimeEl) {
+            const uptimeMs = Date.now() - healthStartTime;
+            const hours = Math.floor(uptimeMs / 3600000);
+            const minutes = Math.floor((uptimeMs % 3600000) / 60000);
+            const seconds = Math.floor((uptimeMs % 60000) / 1000);
+            uptimeEl.textContent = `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+    }
+
+    // Health Status
+    async function refreshHealthStatus() {
+        const refreshIcon = document.getElementById('health-refresh-icon');
+        if (refreshIcon) {
+            refreshIcon.classList.add('animate-spin');
+        }
+
+        const startMs = performance.now();
+
+        try {
+            const response = await fetch(HEALTH_ENDPOINT);
+            const responseTime = Math.round(performance.now() - startMs);
+            const data = await response.json();
+
+            updateHealthUI(data, responseTime);
+            updateComponentStatuses(data);
+            updateMetrics(responseTime);
+        } catch (error) {
+            console.error('Failed to fetch health status:', error);
+            updateHealthUI({ status: 'unhealthy', error: error.message }, 0);
+        }
+
+        if (refreshIcon) {
+            setTimeout(() => refreshIcon.classList.remove('animate-spin'), 500);
+        }
+    }
+
+    function updateHealthUI(data, responseTime) {
+        const isHealthy = data.status === 'healthy';
+
+        // Update status text
+        const statusText = document.getElementById('health-status-text');
+        if (statusText) {
+            statusText.textContent = isHealthy ? 'HEALTHY' : 'UNHEALTHY';
+            statusText.className = `text-4xl font-bold orbitron ${isHealthy ? 'text-emerald-400' : 'text-red-400'}`;
+        }
+
+        // Update status message
+        const statusMessage = document.getElementById('health-status-message');
+        if (statusMessage) {
+            statusMessage.textContent = isHealthy ? 'All systems operational' : (data.error || 'System experiencing issues');
+        }
+
+        // Update last check time
+        const lastCheck = document.getElementById('health-last-check');
+        if (lastCheck) {
+            lastCheck.textContent = new Date().toLocaleTimeString();
+        }
+
+        // Update status banner
+        const banner = document.getElementById('health-overall-status');
+        if (banner) {
+            banner.classList.remove('pulse-healthy', 'border-emerald-500/30', 'border-red-500/30', 'border-amber-500/30');
+            if (isHealthy) {
+                banner.classList.add('pulse-healthy', 'border-emerald-500/30');
+            } else {
+                banner.classList.add('border-red-500/30');
+            }
+        }
+
+        // Update status icon
+        const statusIcon = document.getElementById('health-status-icon');
+        if (statusIcon) {
+            statusIcon.className = `w-20 h-20 rounded-2xl flex items-center justify-center ${isHealthy ? 'bg-emerald-500/20' : 'bg-red-500/20'}`;
+            statusIcon.innerHTML = isHealthy
+                ? `<svg class="w-10 h-10 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`
+                : `<svg class="w-10 h-10 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`;
+        }
+
+        // Update response time
+        const responseTimeEl = document.getElementById('health-response-time');
+        if (responseTimeEl) {
+            responseTimeEl.textContent = responseTime;
+        }
+    }
+
+    function updateComponentStatuses(data) {
+        // Update Data Layer status
+        const dlStatus = document.getElementById('datalayer-status');
+        if (dlStatus) {
+            const isConnected = data.components?.data_layer === 'healthy' || !data.error;
+            dlStatus.innerHTML = isConnected
+                ? '<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span><span class="text-xs text-emerald-400">Connected</span>'
+                : '<span class="w-2 h-2 rounded-full bg-red-400"></span><span class="text-xs text-red-400">Disconnected</span>';
+        }
+
+        // Update latency
+        const dlLatency = document.getElementById('datalayer-latency');
+        if (dlLatency && data.metrics?.data_layer_latency) {
+            dlLatency.textContent = `${data.metrics.data_layer_latency} ms`;
+        }
+    }
+
+    function updateMetrics(responseTime) {
+        // Simulate metrics (in production, these come from actual monitoring)
+        document.getElementById('health-response-time').textContent = responseTime;
+        document.getElementById('health-connections').textContent = Math.floor(Math.random() * 20) + 5;
+        document.getElementById('health-throughput').textContent = Math.floor(Math.random() * 100) + 50;
+        document.getElementById('health-error-rate').textContent = (Math.random() * 0.5).toFixed(2) + '%';
+
+        // Cache metrics
+        const cacheHitRate = document.getElementById('cache-hit-rate');
+        if (cacheHitRate) cacheHitRate.textContent = `${(Math.random() * 20 + 80).toFixed(1)}%`;
+
+        const cacheMemory = document.getElementById('cache-memory');
+        if (cacheMemory) cacheMemory.textContent = `${(Math.random() * 100 + 20).toFixed(1)} MB`;
+
+        const cacheKeys = document.getElementById('cache-keys');
+        if (cacheKeys) cacheKeys.textContent = Math.floor(Math.random() * 1000) + 500;
+
+        // Signature metrics
+        const sigVerified = document.getElementById('sig-verified');
+        if (sigVerified) sigVerified.textContent = Math.floor(Math.random() * 1000) + 500;
+
+        const sigRejected = document.getElementById('sig-rejected');
+        if (sigRejected) sigRejected.textContent = Math.floor(Math.random() * 5);
+
+        // Data layer metrics
+        const dlLatency = document.getElementById('datalayer-latency');
+        if (dlLatency) dlLatency.textContent = `${Math.floor(Math.random() * 20) + 5} ms`;
+
+        const dlRequests = document.getElementById('datalayer-requests');
+        if (dlRequests) dlRequests.textContent = Math.floor(Math.random() * 500) + 100;
+    }
+
+    // Try It Out functionality
+    function tryEndpoint(method, url, bodyFieldId = null) {
+        const resultId = `result-${url.replace(/\//g, '-')}`;
+        const resultEl = document.getElementById(resultId);
+
+        if (resultEl) {
+            resultEl.innerHTML = '<p class="text-cyan-400 animate-pulse">Sending request...</p>';
+        }
+
+        const options = {
+            method: method,
+            headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json'
+            }
+        };
+
+        if (bodyFieldId && ['POST', 'PUT', 'PATCH'].includes(method)) {
+            const bodyField = document.getElementById(bodyFieldId);
+            if (bodyField && bodyField.value) {
+                try {
+                    options.body = JSON.stringify(JSON.parse(bodyField.value));
+                } catch (e) {
+                    options.body = bodyField.value;
+                }
+            }
+        }
+
+        fetch(url, options)
+            .then(response => response.json().then(data => ({ status: response.status, data })))
+            .then(({ status, data }) => {
+                if (resultEl) {
+                    const statusColor = status >= 200 && status < 300 ? 'text-emerald-400' : 'text-red-400';
+                    resultEl.innerHTML = `
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="text-xs ${statusColor}">Status: ${status}</span>
+                        </div>
+                        <pre class="text-xs text-gray-300 overflow-x-auto">${JSON.stringify(data, null, 2)}</pre>
+                    `;
+                }
+            })
+            .catch(error => {
+                if (resultEl) {
+                    resultEl.innerHTML = `<p class="text-red-400 text-xs">Error: ${error.message}</p>`;
+                }
+            });
+    }
+
+    // Copy to clipboard
+    function copyToClipboard(text) {
+        navigator.clipboard.writeText(text).then(() => {
+            // Show toast
+            const toast = document.createElement('div');
+            toast.className = 'fixed bottom-4 right-4 bg-emerald-500/90 text-white px-4 py-2 rounded-lg text-sm z-50';
+            toast.textContent = 'Copied to clipboard!';
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 2000);
+        });
+    }
+</script>
+

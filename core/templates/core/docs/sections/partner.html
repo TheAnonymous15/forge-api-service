@@ -1,0 +1,104 @@
+<!-- Partner Portal Section -->
+<section id="partner" class="mb-16">
+    <div class="flex items-center gap-4 mb-6">
+        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-500/20 to-purple-600/10 border border-purple-500/30 flex items-center justify-center">
+            <span class="text-2xl">🤝</span>
+        </div>
+        <div>
+            <h2 class="orbitron text-2xl font-bold text-white">Partner Portal</h2>
+            <p class="text-sm text-gray-500 mono">/api/v1/organizations/partner/</p>
+        </div>
+        <span class="ml-auto px-3 py-1 rounded-full bg-purple-500/20 text-purple-400 text-xs font-medium">25 endpoints</span>
+    </div>
+
+    <!-- Dashboard -->
+    <h3 class="text-lg font-medium mb-4 text-gray-300">Dashboard</h3>
+    <div class="grid md:grid-cols-2 gap-4 mb-8">
+        <div class="glass-card rounded-xl p-5">
+            <div class="flex items-center gap-2 mb-2">
+                <span class="method-get px-2 py-0.5 rounded text-xs font-bold mono">GET</span>
+                <code class="text-gray-300 text-sm">/partner/dashboard/</code>
+            </div>
+            <p class="text-gray-500 text-xs">Dashboard overview data</p>
+        </div>
+        <div class="glass-card rounded-xl p-5">
+            <div class="flex items-center gap-2 mb-2">
+                <span class="method-get px-2 py-0.5 rounded text-xs font-bold mono">GET</span>
+                <code class="text-gray-300 text-sm">/partner/dashboard/stats/</code>
+            </div>
+            <p class="text-gray-500 text-xs">Detailed statistics</p>
+        </div>
+    </div>
+
+    <!-- Opportunities -->
+    <h3 class="text-lg font-medium mb-4 text-gray-300">Opportunities Management</h3>
+    <div class="space-y-3 mb-8">
+        <div class="glass-card rounded-xl p-4">
+            <div class="flex items-center gap-2">
+                <span class="method-get px-2 py-0.5 rounded text-xs font-bold mono">GET</span>
+                <code class="text-gray-300 text-sm">/partner/opportunities/</code>
+                <span class="text-gray-600 text-xs ml-auto">List all opportunities</span>
+            </div>
+        </div>
+        <div class="glass-card rounded-xl p-4">
+            <div class="flex items-center gap-2">
+                <span class="method-post px-2 py-0.5 rounded text-xs font-bold mono">POST</span>
+                <code class="text-gray-300 text-sm">/partner/opportunities/create/</code>
+                <span class="text-gray-600 text-xs ml-auto">Create new opportunity</span>
+            </div>
+        </div>
+        <div class="glass-card rounded-xl p-4">
+            <div class="flex items-center gap-2">
+                <span class="method-put px-2 py-0.5 rounded text-xs font-bold mono">PUT</span>
+                <code class="text-gray-300 text-sm">/partner/opportunities/{opp_id}/edit/</code>
+                <span class="text-gray-600 text-xs ml-auto">Edit opportunity</span>
+            </div>
+        </div>
+        <div class="glass-card rounded-xl p-4">
+            <div class="flex items-center gap-2">
+                <span class="method-post px-2 py-0.5 rounded text-xs font-bold mono">POST</span>
+                <code class="text-gray-300 text-sm">/partner/opportunities/{opp_id}/publish/</code>
+                <span class="text-gray-600 text-xs ml-auto">Publish draft</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Applications -->
+    <h3 class="text-lg font-medium mb-4 text-gray-300">Applications</h3>
+    <div class="space-y-3 mb-8">
+        <div class="glass-card rounded-xl p-4">
+            <div class="flex items-center gap-2">
+                <span class="method-get px-2 py-0.5 rounded text-xs font-bold mono">GET</span>
+                <code class="text-gray-300 text-sm">/partner/applications/</code>
+                <span class="text-gray-600 text-xs ml-auto">List applications</span>
+            </div>
+        </div>
+        <div class="glass-card rounded-xl p-4">
+            <div class="flex items-center gap-2">
+                <span class="method-post px-2 py-0.5 rounded text-xs font-bold mono">POST</span>
+                <code class="text-gray-300 text-sm">/partner/applications/{app_id}/status/</code>
+                <span class="text-gray-600 text-xs ml-auto">Update status</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Team Management -->
+    <h3 class="text-lg font-medium mb-4 text-gray-300">Team Management</h3>
+    <div class="grid md:grid-cols-2 gap-4">
+        <div class="glass-card rounded-xl p-5">
+            <div class="flex items-center gap-2 mb-2">
+                <span class="method-get px-2 py-0.5 rounded text-xs font-bold mono">GET</span>
+                <code class="text-gray-300 text-sm">/partner/team/</code>
+            </div>
+            <p class="text-gray-500 text-xs">List team members</p>
+        </div>
+        <div class="glass-card rounded-xl p-5">
+            <div class="flex items-center gap-2 mb-2">
+                <span class="method-post px-2 py-0.5 rounded text-xs font-bold mono">POST</span>
+                <code class="text-gray-300 text-sm">/partner/team/invite/</code>
+            </div>
+            <p class="text-gray-500 text-xs">Invite team member</p>
+        </div>
+    </div>
+</section>
+

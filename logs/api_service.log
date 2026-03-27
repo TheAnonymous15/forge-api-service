@@ -1,0 +1,482 @@
+[2026-03-22 14:42:04,550] INFO api_service: Verification email sent to testuser123@example.com
+[2026-03-22 23:48:26,642] WARNING api_service: Unsigned request rejected: /api/v1/auth/register/ from 127.0.0.1
+[2026-03-22 23:49:03,619] DEBUG api_service: Valid signature verified for client website
+[2026-03-22 23:49:08,114] INFO api_service: Verification email sent to daniel.kinyua@tutamail.com
+[2026-03-22 23:51:07,800] WARNING api_service: Unsigned request rejected: /verify-email from 127.0.0.1
+[2026-03-22 23:51:07,858] WARNING api_service: Unsigned request rejected: /favicon.ico from 127.0.0.1
+[2026-03-22 23:53:18,486] DEBUG api_service: Valid signature verified for client website
+[2026-03-22 23:53:21,112] INFO api_service: Verification email sent to daniel.kinyua@tutamail.com
+[2026-03-22 23:53:33,882] WARNING api_service: Unsigned request rejected: /verify-email from 127.0.0.1
+[2026-03-22 23:53:33,899] WARNING api_service: Unsigned request rejected: /favicon.ico from 127.0.0.1
+[2026-03-22 23:56:20,068] DEBUG api_service: Valid signature verified for client website
+[2026-03-22 23:56:22,535] INFO api_service: Verification email sent to daniel.kinyua@tutamail.com
+[2026-03-22 23:56:31,349] WARNING api_service: Unsigned request rejected: /verify-email from 127.0.0.1
+[2026-03-22 23:56:31,369] WARNING api_service: Unsigned request rejected: /favicon.ico from 127.0.0.1
+[2026-03-23 10:11:01,061] WARNING api_service: Unsigned request rejected: / from 127.0.0.1
+[2026-03-23 10:11:01,085] WARNING api_service: Unsigned request rejected: /favicon.ico from 127.0.0.1
+[2026-03-23 10:11:11,316] WARNING api_service: Unsigned request rejected: /docs from 127.0.0.1
+[2026-03-23 10:11:11,331] WARNING api_service: Unsigned request rejected: /favicon.ico from 127.0.0.1
+[2026-03-23 10:29:28,876] INFO api_service: Verification email sent to daniel.kinyua@tutamail.com.com
+[2026-03-23 10:58:36,977] INFO api_service: Verification email sent to muthikedaniel59@gmail.com
+[2026-03-23 11:04:35,765] INFO api_service: Verification email sent to muthikedaniel159@gmail.com
+[2026-03-23 11:13:29,525] INFO api_service: Verification email sent to daniel.kinyua@tutamail.com
+[2026-03-23 11:13:36,086] INFO api_service: Email verified for user daniel.kinyua@tutamail.com
+[2026-03-23 12:26:32,118] INFO api_service: Verification email sent to test@example.com
+[2026-03-23 12:27:48,824] ERROR api_service: Unhandled exception: UNIQUE constraint failed: authentication_user.email
+Traceback (most recent call last):
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/django/db/backends/utils.py", line 89, in _execute
+    return self.cursor.execute(sql, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/django/db/backends/sqlite3/base.py", line 328, in execute
+    return super().execute(query, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.IntegrityError: UNIQUE constraint failed: authentication_user.email
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/rest_framework/views.py", line 506, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/danielkinyua/Downloads/projects/forgeforth/api_service/authentication/views.py", line 91, in post
+    user = serializer.save()
+           ^^^^^^^^^^^^^^^^^
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/rest_framework/serializers.py", line 212, in save
+    self.instance = self.create(validated_data)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/danielkinyua/Downloads/projects/forgeforth/api_service/authentication/serializers.py", line 181, in create
+    user = User.objects.create_user(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/danielkinyua/Downloads/projects/forgeforth/api_service/authentication/models.py", line 25, in create_user
+    user.save(using=self._db)
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/django/contrib/auth/base_user.py", line 76, in save
+    super().save(*args, **kwargs)
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/django/db/models/base.py", line 814, in save
+    self.save_base(
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/django/db/models/base.py", line 877, in save_base
+    updated = self._save_table(
+              ^^^^^^^^^^^^^^^^^
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/django/db/models/base.py", line 1020, in _save_table
+    results = self._do_insert(
+              ^^^^^^^^^^^^^^^^
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/django/db/models/base.py", line 1061, in _do_insert
+    return manager._insert(
+           ^^^^^^^^^^^^^^^^
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/django/db/models/manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/django/db/models/query.py", line 1810, in _insert
+    return query.get_compiler(using=using).execute_sql(returning_fields)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/django/db/models/sql/compiler.py", line 1822, in execute_sql
+    cursor.execute(sql, params)
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/django/db/backends/utils.py", line 102, in execute
+    return super().execute(sql, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/django/db/backends/utils.py", line 67, in execute
+    return self._execute_with_wrappers(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/django/db/backends/utils.py", line 80, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/django/db/backends/utils.py", line 84, in _execute
+    with self.db.wrap_database_errors:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/django/db/utils.py", line 91, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/django/db/backends/utils.py", line 89, in _execute
+    return self.cursor.execute(sql, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/django/db/backends/sqlite3/base.py", line 328, in execute
+    return super().execute(query, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+django.db.utils.IntegrityError: UNIQUE constraint failed: authentication_user.email
+[2026-03-23 12:27:51,189] INFO api_service: Verification email sent to muthikedaniel59@gmail.com
+[2026-03-23 12:28:33,511] INFO api_service: Email verified for user muthikedaniel59@gmail.com
+[2026-03-23 12:36:14,094] ERROR api_service: Unhandled exception: UNIQUE constraint failed: authentication_user.email
+Traceback (most recent call last):
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/django/db/backends/utils.py", line 89, in _execute
+    return self.cursor.execute(sql, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/django/db/backends/sqlite3/base.py", line 328, in execute
+    return super().execute(query, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.IntegrityError: UNIQUE constraint failed: authentication_user.email
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/rest_framework/views.py", line 506, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/danielkinyua/Downloads/projects/forgeforth/api_service/authentication/views.py", line 91, in post
+    user = serializer.save()
+           ^^^^^^^^^^^^^^^^^
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/rest_framework/serializers.py", line 212, in save
+    self.instance = self.create(validated_data)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/danielkinyua/Downloads/projects/forgeforth/api_service/authentication/serializers.py", line 181, in create
+    user = User.objects.create_user(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/danielkinyua/Downloads/projects/forgeforth/api_service/authentication/models.py", line 25, in create_user
+    user.save(using=self._db)
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/django/contrib/auth/base_user.py", line 76, in save
+    super().save(*args, **kwargs)
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/django/db/models/base.py", line 814, in save
+    self.save_base(
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/django/db/models/base.py", line 877, in save_base
+    updated = self._save_table(
+              ^^^^^^^^^^^^^^^^^
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/django/db/models/base.py", line 1020, in _save_table
+    results = self._do_insert(
+              ^^^^^^^^^^^^^^^^
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/django/db/models/base.py", line 1061, in _do_insert
+    return manager._insert(
+           ^^^^^^^^^^^^^^^^
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/django/db/models/manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/django/db/models/query.py", line 1810, in _insert
+    return query.get_compiler(using=using).execute_sql(returning_fields)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/django/db/models/sql/compiler.py", line 1822, in execute_sql
+    cursor.execute(sql, params)
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/django/db/backends/utils.py", line 102, in execute
+    return super().execute(sql, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/django/db/backends/utils.py", line 67, in execute
+    return self._execute_with_wrappers(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/django/db/backends/utils.py", line 80, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/django/db/backends/utils.py", line 84, in _execute
+    with self.db.wrap_database_errors:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/django/db/utils.py", line 91, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/django/db/backends/utils.py", line 89, in _execute
+    return self.cursor.execute(sql, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/django/db/backends/sqlite3/base.py", line 328, in execute
+    return super().execute(query, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+django.db.utils.IntegrityError: UNIQUE constraint failed: authentication_user.email
+[2026-03-23 12:36:17,358] INFO api_service: Verification email sent to muthikedaniel159@gmail.com
+[2026-03-23 12:37:14,222] INFO api_service: Email verified for user muthikedaniel159@gmail.com
+[2026-03-23 12:41:34,834] INFO api_service: Verification email sent to test2@example.com
+[2026-03-23 12:43:00,807] INFO api_service: Verification email sent to test4@example.com
+[2026-03-23 12:43:38,076] INFO api_service: Verification email sent to test5@example.com
+[2026-03-23 14:35:50,752] ERROR api_service: Unhandled exception: UNIQUE constraint failed: authentication_user.email
+Traceback (most recent call last):
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/django/db/backends/utils.py", line 89, in _execute
+    return self.cursor.execute(sql, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/django/db/backends/sqlite3/base.py", line 328, in execute
+    return super().execute(query, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.IntegrityError: UNIQUE constraint failed: authentication_user.email
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/rest_framework/views.py", line 506, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/danielkinyua/Downloads/projects/forgeforth/api_service/authentication/views.py", line 91, in post
+    user = serializer.save()
+           ^^^^^^^^^^^^^^^^^
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/rest_framework/serializers.py", line 212, in save
+    self.instance = self.create(validated_data)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/danielkinyua/Downloads/projects/forgeforth/api_service/authentication/serializers.py", line 181, in create
+    user = User.objects.create_user(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/danielkinyua/Downloads/projects/forgeforth/api_service/authentication/models.py", line 25, in create_user
+    user.save(using=self._db)
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/django/contrib/auth/base_user.py", line 76, in save
+    super().save(*args, **kwargs)
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/django/db/models/base.py", line 814, in save
+    self.save_base(
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/django/db/models/base.py", line 877, in save_base
+    updated = self._save_table(
+              ^^^^^^^^^^^^^^^^^
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/django/db/models/base.py", line 1020, in _save_table
+    results = self._do_insert(
+              ^^^^^^^^^^^^^^^^
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/django/db/models/base.py", line 1061, in _do_insert
+    return manager._insert(
+           ^^^^^^^^^^^^^^^^
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/django/db/models/manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/django/db/models/query.py", line 1810, in _insert
+    return query.get_compiler(using=using).execute_sql(returning_fields)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/django/db/models/sql/compiler.py", line 1822, in execute_sql
+    cursor.execute(sql, params)
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/django/db/backends/utils.py", line 102, in execute
+    return super().execute(sql, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/django/db/backends/utils.py", line 67, in execute
+    return self._execute_with_wrappers(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/django/db/backends/utils.py", line 80, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/django/db/backends/utils.py", line 84, in _execute
+    with self.db.wrap_database_errors:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/django/db/utils.py", line 91, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/django/db/backends/utils.py", line 89, in _execute
+    return self.cursor.execute(sql, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/django/db/backends/sqlite3/base.py", line 328, in execute
+    return super().execute(query, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+django.db.utils.IntegrityError: UNIQUE constraint failed: authentication_user.email
+[2026-03-23 14:35:53,435] INFO api_service: Verification email sent to daniel.kinyua@tutamail.com
+[2026-03-23 14:36:22,053] INFO api_service: Email verified for user daniel.kinyua@tutamail.com
+[2026-03-23 14:39:37,056] ERROR api_service: Unhandled exception: UNIQUE constraint failed: authentication_user.email
+Traceback (most recent call last):
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/django/db/backends/utils.py", line 89, in _execute
+    return self.cursor.execute(sql, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/django/db/backends/sqlite3/base.py", line 328, in execute
+    return super().execute(query, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.IntegrityError: UNIQUE constraint failed: authentication_user.email
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/rest_framework/views.py", line 506, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/danielkinyua/Downloads/projects/forgeforth/api_service/authentication/views.py", line 91, in post
+    user = serializer.save()
+           ^^^^^^^^^^^^^^^^^
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/rest_framework/serializers.py", line 212, in save
+    self.instance = self.create(validated_data)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/danielkinyua/Downloads/projects/forgeforth/api_service/authentication/serializers.py", line 181, in create
+    user = User.objects.create_user(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/danielkinyua/Downloads/projects/forgeforth/api_service/authentication/models.py", line 25, in create_user
+    user.save(using=self._db)
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/django/contrib/auth/base_user.py", line 76, in save
+    super().save(*args, **kwargs)
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/django/db/models/base.py", line 814, in save
+    self.save_base(
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/django/db/models/base.py", line 877, in save_base
+    updated = self._save_table(
+              ^^^^^^^^^^^^^^^^^
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/django/db/models/base.py", line 1020, in _save_table
+    results = self._do_insert(
+              ^^^^^^^^^^^^^^^^
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/django/db/models/base.py", line 1061, in _do_insert
+    return manager._insert(
+           ^^^^^^^^^^^^^^^^
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/django/db/models/manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/django/db/models/query.py", line 1810, in _insert
+    return query.get_compiler(using=using).execute_sql(returning_fields)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/django/db/models/sql/compiler.py", line 1822, in execute_sql
+    cursor.execute(sql, params)
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/django/db/backends/utils.py", line 102, in execute
+    return super().execute(sql, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/django/db/backends/utils.py", line 67, in execute
+    return self._execute_with_wrappers(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/django/db/backends/utils.py", line 80, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/django/db/backends/utils.py", line 84, in _execute
+    with self.db.wrap_database_errors:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/django/db/utils.py", line 91, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/django/db/backends/utils.py", line 89, in _execute
+    return self.cursor.execute(sql, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/django/db/backends/sqlite3/base.py", line 328, in execute
+    return super().execute(query, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+django.db.utils.IntegrityError: UNIQUE constraint failed: authentication_user.email
+[2026-03-23 14:39:39,908] INFO api_service: Verification email sent to programmerdk.dk@gmail.com
+[2026-03-23 14:42:23,626] INFO api_service: Verification email sent to daniel.kinyua@tutamail.com
+[2026-03-23 14:43:03,695] INFO api_service: Email verified for user daniel.kinyua@tutamail.com
+[2026-03-23 14:45:29,124] ERROR api_service: Unhandled exception: UNIQUE constraint failed: authentication_user.email
+Traceback (most recent call last):
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/django/db/backends/utils.py", line 89, in _execute
+    return self.cursor.execute(sql, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/django/db/backends/sqlite3/base.py", line 328, in execute
+    return super().execute(query, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.IntegrityError: UNIQUE constraint failed: authentication_user.email
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/rest_framework/views.py", line 506, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/danielkinyua/Downloads/projects/forgeforth/api_service/authentication/views.py", line 91, in post
+    user = serializer.save()
+           ^^^^^^^^^^^^^^^^^
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/rest_framework/serializers.py", line 212, in save
+    self.instance = self.create(validated_data)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/danielkinyua/Downloads/projects/forgeforth/api_service/authentication/serializers.py", line 181, in create
+    user = User.objects.create_user(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/danielkinyua/Downloads/projects/forgeforth/api_service/authentication/models.py", line 25, in create_user
+    user.save(using=self._db)
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/django/contrib/auth/base_user.py", line 76, in save
+    super().save(*args, **kwargs)
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/django/db/models/base.py", line 814, in save
+    self.save_base(
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/django/db/models/base.py", line 877, in save_base
+    updated = self._save_table(
+              ^^^^^^^^^^^^^^^^^
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/django/db/models/base.py", line 1020, in _save_table
+    results = self._do_insert(
+              ^^^^^^^^^^^^^^^^
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/django/db/models/base.py", line 1061, in _do_insert
+    return manager._insert(
+           ^^^^^^^^^^^^^^^^
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/django/db/models/manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/django/db/models/query.py", line 1810, in _insert
+    return query.get_compiler(using=using).execute_sql(returning_fields)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/django/db/models/sql/compiler.py", line 1822, in execute_sql
+    cursor.execute(sql, params)
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/django/db/backends/utils.py", line 102, in execute
+    return super().execute(sql, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/django/db/backends/utils.py", line 67, in execute
+    return self._execute_with_wrappers(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/django/db/backends/utils.py", line 80, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/django/db/backends/utils.py", line 84, in _execute
+    with self.db.wrap_database_errors:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/django/db/utils.py", line 91, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/django/db/backends/utils.py", line 89, in _execute
+    return self.cursor.execute(sql, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/danielkinyua/miniforge3/lib/python3.12/site-packages/django/db/backends/sqlite3/base.py", line 328, in execute
+    return super().execute(query, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+django.db.utils.IntegrityError: UNIQUE constraint failed: authentication_user.email
+[2026-03-23 14:45:31,987] INFO api_service: Verification email sent to daniel.kinyua@tutamail.com
+[2026-03-23 14:45:47,618] INFO api_service: Email verified for user daniel.kinyua@tutamail.com
+[2026-03-24 15:16:35,536] INFO api_service.data_layer: Access request created via Data Layer: michael.brown@techcompany.com for api_service
+[2026-03-24 15:17:10,970] ERROR api_service.data_layer: Data Layer JSON decode error: Expecting value: line 1 column 1 (char 0)
+[2026-03-24 15:18:30,367] INFO api_service.data_layer: Access request approved via Data Layer: 018f1e7e-eef8-47d8-8ba1-48c8f741cfdb
+[2026-03-24 15:18:53,187] INFO api_service.data_layer: Access request approved via Data Layer: 018f1e7e-eef8-47d8-8ba1-48c8f741cfdb
+[2026-03-24 15:19:38,231] INFO api_service.data_layer: Access request approved via Data Layer: 018f1e7e-eef8-47d8-8ba1-48c8f741cfdb
+[2026-03-25 00:52:29,976] INFO api_service.data_layer: Access request created via Data Layer: daniel.kinyua@tutamail.com for api_service
+[2026-03-25 00:53:37,909] INFO api_service.data_layer: Access request created via Data Layer: muthikedaniel59@gmail.com for api_service
+[2026-03-25 00:54:24,842] INFO api_service.data_layer: Access request created via Data Layer: muthikedaniel59@gmail.com for api_service
+[2026-03-25 01:03:01,687] INFO api_service.data_layer: Access request created via Data Layer: muthikedaniel59@gmail.com for api_service
+[2026-03-25 01:29:22,729] INFO api_service.data_layer: Access request created via Data Layer: muthikedaniel59@gmail.com for api_service
+[2026-03-25 01:30:04,974] INFO api_service.data_layer: Access request approved via Data Layer: 229a7b29-a1bc-4699-9279-3ba2e2735f55
+[2026-03-25 01:30:05,000] INFO api_service.data_layer: Access request approved via Data Layer: 229a7b29-a1bc-4699-9279-3ba2e2735f55
+[2026-03-25 01:30:57,924] INFO api_service.data_layer: Access request created via Data Layer: muthikedaniel59@gmail.com for api_service
+[2026-03-25 01:30:57,941] INFO api_service.data_layer: Access request approved via Data Layer: b7e85f83-c660-4d08-934b-8b5116cdf444
+[2026-03-25 01:33:39,189] INFO api_service.data_layer: Access request created via Data Layer: daniel.kinyua@tutamail.com for api_service
+[2026-03-25 01:33:41,507] INFO api_service.data_layer: Access request approved via Data Layer: e84d672d-d7e9-45c3-a79b-6baaa35f78ef
+[2026-03-25 08:28:09,445] ERROR api_service.data_layer: Data Layer JSON decode error: Expecting value: line 1 column 1 (char 0)
+[2026-03-25 08:28:09,447] ERROR api_service.data_layer: Data Layer access request create failed: Invalid response from data layer
+[2026-03-25 08:32:36,120] ERROR api_service.data_layer: Data Layer JSON decode error: Expecting value: line 1 column 1 (char 0)
+[2026-03-25 08:32:36,120] ERROR api_service.data_layer: Data Layer access request create failed: Invalid response from data layer
+[2026-03-25 08:39:10,175] INFO api_service.data_layer: Access request created via Data Layer: daniel.kinyua@tutamail.com for api_service
+[2026-03-25 08:39:23,796] INFO api_service.data_layer: Access request created via Data Layer: daniel.kinyua@tutamail.com for api_service
+[2026-03-25 08:40:12,874] INFO api_service.data_layer: Access request created via Data Layer: daniel.kinyua@tutamail.com for api_service
+[2026-03-25 08:40:42,224] INFO api_service.data_layer: Access request approved via Data Layer: 108fe6bf-ce8e-4f8a-a556-4c239870f46b
+[2026-03-25 08:42:01,753] INFO api_service.data_layer: Access request created via Data Layer: daniel.kinyua@tutamail.com for api_service
+[2026-03-25 08:42:01,781] INFO api_service.data_layer: Access request rejected via Data Layer: dcc61096-0e9d-4794-a142-6ddca8ee7806
+[2026-03-25 08:45:30,668] INFO api_service.data_layer: Access request created via Data Layer: daniel.kinyua@tutamail.com for api_service
+[2026-03-25 08:45:58,169] INFO api_service.data_layer: Access request rejected via Data Layer: f66e8e2e-9730-44fa-9807-0477ec43ab05
+[2026-03-25 08:53:29,358] INFO api_service.data_layer: Access request created via Data Layer: daniel.kinyua@tutamail.com for api_service
+[2026-03-25 08:54:41,767] INFO api_service.data_layer: Access request rejected via Data Layer: a59e075d-e9bd-4efd-9035-a075618c8909
+[2026-03-25 10:09:18,021] INFO api_service.data_layer: Access request created via Data Layer: daniel.kinyua@tutamail.com for api_service
+[2026-03-25 10:10:00,565] INFO api_service.data_layer: Access request approved via Data Layer: 4946d3e2-e3cc-4a42-80ed-616f91b6794c
+[2026-03-25 10:11:36,012] INFO api_service.data_layer: Data Layer login attempt for: daniel.kinyua@tutamail.com
+[2026-03-25 10:16:33,849] INFO api_service.data_layer: Data Layer login attempt for: daniel.kinyua@tutamail.com
+[2026-03-25 10:17:08,424] INFO api_service.data_layer: Data Layer password change attempt for: daniel.kinyua@tutamail.com
+[2026-03-25 10:17:27,871] INFO api_service.data_layer: Data Layer login attempt for: daniel.kinyua@tutamail.com
+[2026-03-25 11:09:02,991] DEBUG api_service.data_layer: Data Layer POST /api/v1/auth/register/ -> 404
+[2026-03-26 09:02:27,996] DEBUG api_service.data_layer: Data Layer POST /api/v1/auth/register/ -> 404
+[2026-03-26 09:15:34,169] DEBUG api_service.data_layer: Data Layer POST /api/v1/auth/register/ -> 404
+[2026-03-26 09:21:23,570] DEBUG api_service.data_layer: Data Layer POST /api/v1/auth/register/ -> 400
+[2026-03-26 09:21:49,763] DEBUG api_service.data_layer: Data Layer POST /api/v1/auth/register/ -> 400
+[2026-03-26 09:22:31,191] DEBUG api_service.data_layer: Data Layer POST /api/v1/auth/register/ -> 201
+[2026-03-26 09:22:51,499] DEBUG api_service.data_layer: Data Layer POST /api/v1/auth/register/ -> 400
+[2026-03-26 09:23:18,875] DEBUG api_service.data_layer: Data Layer POST /api/v1/auth/register/ -> 400
+[2026-03-26 09:34:25,972] DEBUG api_service.data_layer: Data Layer POST /api/v1/auth/register/ -> 400
+[2026-03-26 09:34:39,340] DEBUG api_service.data_layer: Data Layer POST /api/v1/auth/register/ -> 400
+[2026-03-26 09:35:28,827] DEBUG api_service.data_layer: Data Layer POST /api/v1/auth/register/ -> 201
+[2026-03-26 09:36:28,525] DEBUG api_service.data_layer: Data Layer POST /api/v1/auth/register/ -> 400
+[2026-03-26 09:37:41,673] DEBUG api_service.data_layer: Data Layer POST /api/v1/auth/register/ -> 400
+[2026-03-26 09:39:15,036] DEBUG api_service.data_layer: Data Layer POST /api/v1/auth/register/ -> 400
+[2026-03-26 09:44:23,733] DEBUG api_service.data_layer: Data Layer POST /api/v1/auth/register/ -> 400
+[2026-03-26 09:44:55,994] DEBUG api_service.data_layer: Data Layer POST /api/v1/auth/register/ -> 400
+[2026-03-26 09:45:11,119] DEBUG api_service.data_layer: Data Layer POST /api/v1/auth/register/ -> 400
+[2026-03-26 09:45:31,628] DEBUG api_service.data_layer: Data Layer POST /api/v1/auth/register/ -> 400
+[2026-03-26 09:48:00,212] DEBUG api_service.data_layer: Data Layer POST /api/v1/auth/register/ -> 400
+[2026-03-26 09:49:36,151] DEBUG api_service.data_layer: Data Layer POST /api/v1/auth/register/ -> 400
+[2026-03-26 09:50:26,961] DEBUG api_service.data_layer: Data Layer POST /api/v1/auth/register/ -> 201
+[2026-03-26 10:22:11,359] DEBUG api_service.data_layer: Data Layer POST /api/v1/auth/register/ -> 400
+[2026-03-26 10:23:24,439] DEBUG api_service.data_layer: Data Layer POST /api/v1/auth/register/ -> 400
+[2026-03-26 10:23:24,476] DEBUG api_service.data_layer: Data Layer POST /api/v1/auth/register/ -> 400
+[2026-03-26 10:23:38,396] DEBUG api_service.data_layer: Data Layer POST /api/v1/auth/register/ -> 201
+[2026-03-26 10:26:07,580] DEBUG api_service.data_layer: Data Layer POST /api/v1/auth/verify-email/ -> 400
+[2026-03-26 10:26:10,112] DEBUG api_service.data_layer: Data Layer POST /api/v1/auth/verify-email/ -> 200
+[2026-03-26 10:26:19,136] DEBUG api_service.data_layer: Data Layer POST /api/v1/auth/verify-email/ -> 400
+[2026-03-26 10:27:11,423] DEBUG api_service.data_layer: Data Layer POST /api/v1/auth/register/ -> 201
+[2026-03-26 10:27:35,536] DEBUG api_service.data_layer: Data Layer POST /api/v1/auth/verify-email/ -> 200
+[2026-03-26 10:29:03,344] DEBUG api_service.data_layer: Data Layer POST /api/v1/auth/login/ -> 200
+[2026-03-26 10:29:50,098] DEBUG api_service.data_layer: Data Layer POST /api/v1/auth/register/ -> 201
+[2026-03-26 10:29:59,066] DEBUG api_service.data_layer: Data Layer POST /api/v1/auth/login/ -> 403
+[2026-03-26 10:30:16,390] DEBUG api_service.data_layer: Data Layer POST /api/v1/auth/verify-email/ -> 200
+[2026-03-26 10:30:39,557] DEBUG api_service.data_layer: Data Layer POST /api/v1/auth/verify-email/ -> 400
+[2026-03-26 10:32:15,100] DEBUG api_service.data_layer: Data Layer POST /api/v1/auth/login/ -> 200
+[2026-03-26 10:34:22,600] DEBUG api_service.data_layer: Data Layer POST /api/v1/auth/login/ -> 200
+[2026-03-26 11:24:10,494] DEBUG api_service.data_layer: Data Layer POST /api/v1/auth/register/ -> 400
+[2026-03-26 11:25:13,845] DEBUG api_service.data_layer: Data Layer POST /api/v1/auth/register/ -> 400
+[2026-03-26 11:25:56,636] DEBUG api_service.data_layer: Data Layer POST /api/v1/auth/register/ -> 400
+[2026-03-26 11:29:33,715] DEBUG api_service.data_layer: Data Layer POST /api/v1/auth/register/ -> 201
+[2026-03-26 11:33:09,029] DEBUG api_service.data_layer: Data Layer POST /api/v1/auth/register/partner/ -> 400
+[2026-03-26 11:33:44,657] DEBUG api_service.data_layer: Data Layer POST /api/v1/auth/register/partner/ -> 201
+[2026-03-26 11:33:58,820] DEBUG api_service.data_layer: Data Layer POST /api/v1/auth/login/ -> 403
+[2026-03-26 11:34:11,563] DEBUG api_service.data_layer: Data Layer POST /api/v1/auth/verify-email/ -> 200
+[2026-03-26 11:34:26,518] DEBUG api_service.data_layer: Data Layer POST /api/v1/auth/login/ -> 200
+[2026-03-26 13:12:04,735] DEBUG api_service.data_layer: Data Layer POST /api/v1/auth/register/partner/ -> 400
+[2026-03-26 13:12:24,657] DEBUG api_service.data_layer: Data Layer POST /api/v1/auth/register/partner/ -> 201
+[2026-03-26 13:14:19,876] DEBUG api_service.data_layer: Data Layer POST /api/v1/auth/login/ -> 403
+[2026-03-26 13:16:51,389] DEBUG api_service.data_layer: Data Layer POST /api/v1/auth/register/partner/ -> 400
+[2026-03-26 13:17:03,946] DEBUG api_service.data_layer: Data Layer POST /api/v1/auth/register/partner/ -> 400
+[2026-03-26 13:17:08,417] DEBUG api_service.data_layer: Data Layer POST /api/v1/auth/register/partner/ -> 400
+[2026-03-26 14:25:39,061] ERROR api_service.data_layer: Data layer connection error: POST /api/v1/service-auth/access-request/
+[2026-03-26 14:25:39,061] ERROR api_service.service_auth: Access request creation failed: Data layer service unavailable
+[2026-03-26 22:25:23,625] DEBUG api_service.data_layer: Data Layer POST /api/v1/organizations/partners/auth/login/ -> 401
+[2026-03-26 22:25:36,975] DEBUG api_service.data_layer: Data Layer POST /api/v1/organizations/partners/auth/login/ -> 401
+[2026-03-26 22:27:29,632] DEBUG api_service.data_layer: Data Layer POST /api/v1/organizations/partners/auth/login/ -> 401
+[2026-03-26 23:29:12,218] DEBUG api_service.data_layer: Data Layer POST /api/v1/organizations/partners/auth/password/reset/ -> 200
+[2026-03-26 23:29:47,547] DEBUG api_service.data_layer: Data Layer POST /api/v1/organizations/partners/auth/password/reset/ -> 200
+[2026-03-26 23:32:08,474] DEBUG api_service.data_layer: Data Layer POST /api/v1/organizations/partners/auth/password/reset/ -> 200
+[2026-03-26 23:37:28,316] DEBUG api_service.data_layer: Data Layer POST /api/v1/organizations/partners/auth/password/reset/ -> 404
+[2026-03-26 23:38:43,580] DEBUG api_service.data_layer: Data Layer POST /api/v1/organizations/partners/auth/password/reset/ -> 404
+[2026-03-26 23:39:42,617] DEBUG api_service.data_layer: Data Layer POST /api/v1/organizations/partners/auth/password/reset/ -> 404

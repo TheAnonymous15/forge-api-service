@@ -1,0 +1,144 @@
+<!-- Applications Section -->
+<section id="applications" class="mb-16">
+    <div class="flex items-center gap-4 mb-6">
+        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-500/20 to-amber-600/10 border border-amber-500/30 flex items-center justify-center">
+            <span class="text-2xl">📝</span>
+        </div>
+        <div>
+            <h2 class="orbitron text-2xl font-bold text-white">Applications</h2>
+            <p class="text-sm text-gray-500 mono">/api/v1/applications/</p>
+        </div>
+        <span class="ml-auto px-3 py-1 rounded-full bg-amber-500/20 text-amber-400 text-xs font-medium">15 endpoints</span>
+    </div>
+
+    <div class="glass-card rounded-xl overflow-hidden">
+        <div class="divide-y divide-white/5">
+            <div class="endpoint-row flex items-center gap-4 p-4">
+                <span class="method-get px-2 py-1 rounded text-xs font-bold mono">GET</span>
+                <code class="text-sm text-gray-300 flex-1">/api/v1/applications/</code>
+                <span class="text-xs text-gray-500">List my applications</span>
+            </div>
+            <div class="endpoint-row flex items-center gap-4 p-4">
+                <span class="method-post px-2 py-1 rounded text-xs font-bold mono">POST</span>
+                <code class="text-sm text-gray-300 flex-1">/api/v1/applications/</code>
+                <span class="text-xs text-gray-500">Submit application</span>
+            </div>
+            <div class="endpoint-row flex items-center gap-4 p-4">
+                <span class="method-get px-2 py-1 rounded text-xs font-bold mono">GET</span>
+                <code class="text-sm text-gray-300 flex-1">/api/v1/applications/{id}/</code>
+                <span class="text-xs text-gray-500">Get application details</span>
+            </div>
+            <div class="endpoint-row flex items-center gap-4 p-4">
+                <span class="method-post px-2 py-1 rounded text-xs font-bold mono">POST</span>
+                <code class="text-sm text-gray-300 flex-1">/api/v1/applications/{id}/withdraw/</code>
+                <span class="text-xs text-gray-500">Withdraw application</span>
+            </div>
+            <div class="endpoint-row flex items-center gap-4 p-4">
+                <span class="method-get px-2 py-1 rounded text-xs font-bold mono">GET</span>
+                <code class="text-sm text-gray-300 flex-1">/api/v1/applications/{id}/status-history/</code>
+                <span class="text-xs text-gray-500">Status change history</span>
+            </div>
+            <div class="endpoint-row flex items-center gap-4 p-4">
+                <span class="method-get px-2 py-1 rounded text-xs font-bold mono">GET</span>
+                <code class="text-sm text-gray-300 flex-1">/api/v1/applications/saved/</code>
+                <span class="text-xs text-gray-500">Saved opportunities</span>
+            </div>
+            <div class="endpoint-row flex items-center gap-4 p-4">
+                <span class="method-post px-2 py-1 rounded text-xs font-bold mono">POST</span>
+                <code class="text-sm text-gray-300 flex-1">/api/v1/applications/save/{opp_id}/</code>
+                <span class="text-xs text-gray-500">Save opportunity</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Administration Section -->
+<section id="admin" class="mb-16">
+    <div class="flex items-center gap-4 mb-6">
+        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-red-500/20 to-red-600/10 border border-red-500/30 flex items-center justify-center">
+            <span class="text-2xl">⚙️</span>
+        </div>
+        <div>
+            <h2 class="orbitron text-2xl font-bold text-white">Administration</h2>
+            <p class="text-sm text-gray-500 mono">/api/v1/administration/</p>
+        </div>
+        <span class="ml-auto px-3 py-1 rounded-full bg-red-500/20 text-red-400 text-xs font-medium">74 endpoints</span>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-4 mb-6">
+        <div class="glass-card rounded-xl p-5">
+            <h4 class="text-sm font-medium text-gray-300 mb-3">User Management</h4>
+            <div class="space-y-2">
+                <code class="text-gray-400 text-xs block">/admin/users/</code>
+                <code class="text-gray-400 text-xs block">/admin/users/{id}/suspend/</code>
+                <code class="text-gray-400 text-xs block">/admin/users/{id}/activate/</code>
+            </div>
+        </div>
+        <div class="glass-card rounded-xl p-5">
+            <h4 class="text-sm font-medium text-gray-300 mb-3">System Settings</h4>
+            <div class="space-y-2">
+                <code class="text-gray-400 text-xs block">/admin/settings/</code>
+                <code class="text-gray-400 text-xs block">/admin/feature-flags/</code>
+                <code class="text-gray-400 text-xs block">/admin/maintenance/</code>
+            </div>
+        </div>
+        <div class="glass-card rounded-xl p-5">
+            <h4 class="text-sm font-medium text-gray-300 mb-3">Audit & Logs</h4>
+            <div class="space-y-2">
+                <code class="text-gray-400 text-xs block">/admin/audit-logs/</code>
+                <code class="text-gray-400 text-xs block">/admin/activity-logs/</code>
+                <code class="text-gray-400 text-xs block">/admin/error-logs/</code>
+            </div>
+        </div>
+        <div class="glass-card rounded-xl p-5">
+            <h4 class="text-sm font-medium text-gray-300 mb-3">Reports</h4>
+            <div class="space-y-2">
+                <code class="text-gray-400 text-xs block">/admin/reports/</code>
+                <code class="text-gray-400 text-xs block">/admin/reports/export/</code>
+                <code class="text-gray-400 text-xs block">/admin/analytics/</code>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Communications Section -->
+<section id="communications" class="mb-16">
+    <div class="flex items-center gap-4 mb-6">
+        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-pink-500/20 to-pink-600/10 border border-pink-500/30 flex items-center justify-center">
+            <span class="text-2xl">📬</span>
+        </div>
+        <div>
+            <h2 class="orbitron text-2xl font-bold text-white">Communications</h2>
+            <p class="text-sm text-gray-500 mono">/api/v1/communications/</p>
+        </div>
+        <span class="ml-auto px-3 py-1 rounded-full bg-pink-500/20 text-pink-400 text-xs font-medium">15 endpoints</span>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-4">
+        <div class="glass-card rounded-xl p-5">
+            <h4 class="text-sm font-medium text-gray-300 mb-3">Notifications</h4>
+            <div class="space-y-2">
+                <code class="text-gray-400 text-xs block">/notifications/</code>
+                <code class="text-gray-400 text-xs block">/notifications/mark-read/</code>
+                <code class="text-gray-400 text-xs block">/notifications/settings/</code>
+            </div>
+        </div>
+        <div class="glass-card rounded-xl p-5">
+            <h4 class="text-sm font-medium text-gray-300 mb-3">Messages</h4>
+            <div class="space-y-2">
+                <code class="text-gray-400 text-xs block">/messages/</code>
+                <code class="text-gray-400 text-xs block">/messages/threads/</code>
+                <code class="text-gray-400 text-xs block">/messages/send/</code>
+            </div>
+        </div>
+        <div class="glass-card rounded-xl p-5">
+            <h4 class="text-sm font-medium text-gray-300 mb-3">Emails</h4>
+            <div class="space-y-2">
+                <code class="text-gray-400 text-xs block">/emails/templates/</code>
+                <code class="text-gray-400 text-xs block">/emails/send/</code>
+                <code class="text-gray-400 text-xs block">/emails/logs/</code>
+            </div>
+        </div>
+    </div>
+</section>
+

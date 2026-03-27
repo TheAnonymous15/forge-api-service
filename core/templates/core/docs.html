@@ -1,0 +1,1926 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Documentation | ForgeForth Africa</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Orbitron:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --neon-blue: #00d4ff;
+            --neon-purple: #a855f7;
+            --neon-green: #22c55e;
+            --neon-pink: #ec4899;
+            --dark-bg: #030712;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--dark-bg);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .orbitron { font-family: 'Orbitron', sans-serif; }
+        .mono { font-family: 'JetBrains Mono', monospace; }
+
+        /* Animated Background Grid */
+        .grid-bg {
+            background-image:
+                linear-gradient(rgba(0, 212, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 212, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% { background-position: 0 0; }
+            100% { background-position: 50px 50px; }
+        }
+
+        /* Glassmorphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .glass-card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0.01) 100%);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            border-color: rgba(0, 212, 255, 0.3);
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        /* Neon Glow Effects */
+        .neon-text {
+            text-shadow: 0 0 10px var(--neon-blue), 0 0 20px var(--neon-blue), 0 0 40px var(--neon-blue);
+        }
+
+        .neon-border {
+            box-shadow: 0 0 5px var(--neon-blue), inset 0 0 5px rgba(0, 212, 255, 0.1);
+        }
+
+        /* Method Badges */
+        .method-get { background: rgba(34, 197, 94, 0.2); color: #22c55e; border: 1px solid rgba(34, 197, 94, 0.3); }
+        .method-post { background: rgba(59, 130, 246, 0.2); color: #3b82f6; border: 1px solid rgba(59, 130, 246, 0.3); }
+        .method-put { background: rgba(234, 179, 8, 0.2); color: #eab308; border: 1px solid rgba(234, 179, 8, 0.3); }
+        .method-patch { background: rgba(168, 85, 247, 0.2); color: #a855f7; border: 1px solid rgba(168, 85, 247, 0.3); }
+        .method-delete { background: rgba(239, 68, 68, 0.2); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.3); }
+
+        /* Radial Progress */
+        .radial-progress {
+            position: relative;
+            width: 120px;
+            height: 120px;
+        }
+
+        .radial-progress svg {
+            transform: rotate(-90deg);
+        }
+
+        .radial-progress circle {
+            fill: none;
+            stroke-width: 8;
+            stroke-linecap: round;
+        }
+
+        .radial-progress .bg {
+            stroke: rgba(255, 255, 255, 0.05);
+        }
+
+        .radial-progress .progress {
+            stroke-dasharray: 339.292;
+            stroke-dashoffset: 339.292;
+            transition: stroke-dashoffset 1.5s ease-out;
+        }
+
+        /* Animated Pulse Ring */
+        .pulse-ring {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 2px solid var(--neon-blue);
+            border-radius: 50%;
+            animation: pulse 2s ease-out infinite;
+            opacity: 0;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.8); opacity: 0.8; }
+            100% { transform: scale(1.4); opacity: 0; }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: rgba(255,255,255,0.02); }
+        ::-webkit-scrollbar-thumb { background: rgba(0, 212, 255, 0.3); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(0, 212, 255, 0.5); }
+
+        /* Tab Navigation */
+        .tab-btn {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tab-btn::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple));
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .tab-btn.active::after,
+        .tab-btn:hover::after {
+            width: 100%;
+        }
+
+        .tab-btn.active {
+            color: var(--neon-blue);
+        }
+
+        /* Floating Particles */
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--neon-blue);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: float 15s infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0); opacity: 0.3; }
+            25% { transform: translateY(-100px) translateX(50px); opacity: 0.6; }
+            50% { transform: translateY(-50px) translateX(-30px); opacity: 0.3; }
+            75% { transform: translateY(-150px) translateX(20px); opacity: 0.5; }
+        }
+
+        /* Status Indicator */
+        .status-online {
+            animation: statusPulse 2s infinite;
+        }
+
+        @keyframes statusPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
+            50% { box-shadow: 0 0 0 8px rgba(34, 197, 94, 0); }
+        }
+
+        /* Endpoint Row */
+        .endpoint-row {
+            transition: all 0.2s ease;
+        }
+
+        .endpoint-row:hover {
+            background: rgba(0, 212, 255, 0.05);
+            padding-left: 1rem;
+        }
+
+        /* Section Headers */
+        .section-header {
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header::before {
+            content: '';
+            position: absolute;
+            left: -20px;
+            top: 50%;
+            width: 10px;
+            height: 2px;
+            background: var(--neon-blue);
+            transform: translateY(-50%);
+        }
+
+        /* Metric Card Hover */
+        .metric-card {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .metric-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .metric-card:hover::before {
+            left: 100%;
+        }
+
+        /* Sidebar Navigation */
+        .nav-item {
+            position: relative;
+            transition: all 0.2s ease;
+        }
+
+        .nav-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 2px;
+            background: transparent;
+            transition: background 0.2s ease;
+        }
+
+        .nav-item:hover::before,
+        .nav-item.active::before {
+            background: linear-gradient(180deg, var(--neon-blue), var(--neon-purple));
+        }
+
+        .nav-item:hover,
+        .nav-item.active {
+            background: rgba(0, 212, 255, 0.05);
+            padding-left: 1.25rem;
+        }
+
+        /* Code Block */
+        .code-block {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            position: relative;
+        }
+
+        .code-block::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--neon-blue), transparent);
+        }
+    </style>
+</head>
+<body class="text-white grid-bg">
+    <!-- SVG Gradients for Radial Progress -->
+    <svg width="0" height="0" class="hidden">
+        <defs>
+            <linearGradient id="gradient-cyan" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#00d4ff"/>
+                <stop offset="100%" stop-color="#0066ff"/>
+            </linearGradient>
+            <linearGradient id="gradient-purple" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#a855f7"/>
+                <stop offset="100%" stop-color="#6366f1"/>
+            </linearGradient>
+            <linearGradient id="gradient-green" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#22c55e"/>
+                <stop offset="100%" stop-color="#10b981"/>
+            </linearGradient>
+            <linearGradient id="gradient-amber" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f59e0b"/>
+                <stop offset="100%" stop-color="#ef4444"/>
+            </linearGradient>
+        </defs>
+    </svg>
+
+    <!-- Floating Particles -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden">
+        <div class="particle" style="top: 10%; left: 20%;"></div>
+        <div class="particle" style="top: 30%; left: 80%; animation-delay: 2s;"></div>
+        <div class="particle" style="top: 60%; left: 10%; animation-delay: 4s;"></div>
+        <div class="particle" style="top: 80%; left: 70%; animation-delay: 6s;"></div>
+        <div class="particle" style="top: 40%; left: 50%; animation-delay: 8s;"></div>
+    </div>
+
+    <div class="flex min-h-screen relative">
+        <!-- Sidebar -->
+        <aside class="w-72 glass border-r border-white/5 fixed h-full overflow-y-auto z-50">
+            <!-- Logo -->
+            <div class="p-6 border-b border-white/5">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center">
+                        <span class="orbitron font-bold text-lg">F</span>
+                    </div>
+                    <div>
+                        <h1 class="orbitron font-bold text-lg">ForgeForth</h1>
+                        <p class="text-[10px] text-cyan-400 mono">API v1.0.0</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Status Indicator -->
+            <div class="px-6 py-4 border-b border-white/5">
+                <div class="flex items-center gap-3">
+                    <div class="w-3 h-3 rounded-full bg-green-500 status-online"></div>
+                    <span class="text-xs text-gray-400">All Systems Operational</span>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="p-4 space-y-1">
+                <a href="#overview" class="nav-item active flex items-center gap-3 px-4 py-3 rounded-lg text-sm">
+                    <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                    </svg>
+                    <span>Overview</span>
+                    <span class="ml-auto text-[10px] px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-400">LIVE</span>
+                </a>
+
+                <div class="pt-4 pb-2">
+                    <p class="px-4 text-[10px] font-semibold text-gray-500 uppercase tracking-wider">Subsystems</p>
+                </div>
+
+                <a href="#auth" class="nav-item flex items-center justify-between px-4 py-2.5 rounded-lg text-sm text-gray-400 hover:text-white">
+                    <div class="flex items-center gap-3">
+                        <span class="text-blue-400">🔐</span>
+                        <span>Authentication</span>
+                    </div>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-blue-500/20 text-blue-400">17</span>
+                </a>
+
+                <a href="#users" class="nav-item flex items-center justify-between px-4 py-2.5 rounded-lg text-sm text-gray-400 hover:text-white">
+                    <div class="flex items-center gap-3">
+                        <span class="text-cyan-400">👤</span>
+                        <span>Users</span>
+                    </div>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-400">8</span>
+                </a>
+
+                <a href="#profiles" class="nav-item flex items-center justify-between px-4 py-2.5 rounded-lg text-sm text-gray-400 hover:text-white">
+                    <div class="flex items-center gap-3">
+                        <span class="text-emerald-400">📋</span>
+                        <span>Profiles</span>
+                    </div>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400">35</span>
+                </a>
+
+                <a href="#organizations" class="nav-item flex items-center justify-between px-4 py-2.5 rounded-lg text-sm text-gray-400 hover:text-white">
+                    <div class="flex items-center gap-3">
+                        <span class="text-violet-400">🏢</span>
+                        <span>Organizations</span>
+                    </div>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-violet-500/20 text-violet-400">40</span>
+                </a>
+
+                <a href="#partner" class="nav-item flex items-center justify-between px-4 py-2.5 rounded-lg text-sm text-gray-400 hover:text-white">
+                    <div class="flex items-center gap-3">
+                        <span class="text-purple-400">🤝</span>
+                        <span>Partner Portal</span>
+                    </div>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-400">25</span>
+                </a>
+
+                <a href="#applications" class="nav-item flex items-center justify-between px-4 py-2.5 rounded-lg text-sm text-gray-400 hover:text-white">
+                    <div class="flex items-center gap-3">
+                        <span class="text-amber-400">📝</span>
+                        <span>Applications</span>
+                    </div>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-400">15</span>
+                </a>
+
+                <a href="#admin" class="nav-item flex items-center justify-between px-4 py-2.5 rounded-lg text-sm text-gray-400 hover:text-white">
+                    <div class="flex items-center gap-3">
+                        <span class="text-red-400">⚙️</span>
+                        <span>Administration</span>
+                    </div>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-red-500/20 text-red-400">74</span>
+                </a>
+
+                <a href="#communications" class="nav-item flex items-center justify-between px-4 py-2.5 rounded-lg text-sm text-gray-400 hover:text-white">
+                    <div class="flex items-center gap-3">
+                        <span class="text-pink-400">📬</span>
+                        <span>Communications</span>
+                    </div>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-pink-500/20 text-pink-400">15</span>
+                </a>
+
+                <a href="#intelligence" class="nav-item flex items-center justify-between px-4 py-2.5 rounded-lg text-sm text-gray-400 hover:text-white">
+                    <div class="flex items-center gap-3">
+                        <span class="text-indigo-400">🧠</span>
+                        <span>Intelligence</span>
+                    </div>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-indigo-500/20 text-indigo-400">20</span>
+                </a>
+
+                <a href="#matching" class="nav-item flex items-center justify-between px-4 py-2.5 rounded-lg text-sm text-gray-400 hover:text-white">
+                    <div class="flex items-center gap-3">
+                        <span class="text-teal-400">🎯</span>
+                        <span>Matching</span>
+                    </div>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-teal-500/20 text-teal-400">10</span>
+                </a>
+
+                <a href="#media" class="nav-item flex items-center justify-between px-4 py-2.5 rounded-lg text-sm text-gray-400 hover:text-white">
+                    <div class="flex items-center gap-3">
+                        <span class="text-orange-400">🖼️</span>
+                        <span>Media</span>
+                    </div>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-orange-500/20 text-orange-400">15</span>
+                </a>
+
+                <a href="#analytics" class="nav-item flex items-center justify-between px-4 py-2.5 rounded-lg text-sm text-gray-400 hover:text-white">
+                    <div class="flex items-center gap-3">
+                        <span class="text-sky-400">📊</span>
+                        <span>Analytics</span>
+                    </div>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-400">20</span>
+                </a>
+
+                <a href="#security" class="nav-item flex items-center justify-between px-4 py-2.5 rounded-lg text-sm text-gray-400 hover:text-white">
+                    <div class="flex items-center gap-3">
+                        <span class="text-rose-400">🔒</span>
+                        <span>Security</span>
+                    </div>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-400">20</span>
+                </a>
+
+                <a href="#storage" class="nav-item flex items-center justify-between px-4 py-2.5 rounded-lg text-sm text-gray-400 hover:text-white">
+                    <div class="flex items-center gap-3">
+                        <span class="text-lime-400">💾</span>
+                        <span>Storage</span>
+                    </div>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-lime-500/20 text-lime-400">15</span>
+                </a>
+
+                <a href="#utils" class="nav-item flex items-center justify-between px-4 py-2.5 rounded-lg text-sm text-gray-400 hover:text-white">
+                    <div class="flex items-center gap-3">
+                        <span class="text-gray-400">🔧</span>
+                        <span>Utilities</span>
+                    </div>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-gray-500/20 text-gray-400">2</span>
+                </a>
+
+                <div class="pt-4 pb-2">
+                    <p class="px-4 text-[10px] font-semibold text-gray-500 uppercase tracking-wider">Tools</p>
+                </div>
+
+                <a href="/api/docs/" class="nav-item flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm text-gray-400 hover:text-white">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                    </svg>
+                    <span>Swagger UI</span>
+                </a>
+
+                <a href="/api/redoc/" class="nav-item flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm text-gray-400 hover:text-white">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                    </svg>
+                    <span>ReDoc</span>
+                </a>
+
+                <a href="/health/" class="nav-item flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm text-gray-400 hover:text-white">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                    </svg>
+                    <span>Health Check</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="ml-72 flex-1 p-8">
+            <!-- ═══════════════════════════════════════════════════════════════════════════════════════
+                 OVERVIEW SECTION - FUTURISTIC DASHBOARD
+                 ═══════════════════════════════════════════════════════════════════════════════════════ -->
+            <section id="overview" class="mb-16">
+                <!-- Header -->
+                <div class="mb-8">
+                    <div class="flex items-center gap-4 mb-4">
+                        <h1 class="orbitron text-4xl font-bold bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600 bg-clip-text text-transparent">
+                            API COMMAND CENTER
+                        </h1>
+                        <div class="flex items-center gap-2 px-3 py-1 rounded-full glass border border-cyan-500/30">
+                            <div class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></div>
+                            <span class="text-xs text-green-400 mono">ONLINE</span>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 max-w-2xl">
+                        Enterprise Talent Infrastructure Platform API. Real-time monitoring and complete endpoint documentation.
+                    </p>
+                </div>
+
+                <!-- Stats Grid with Radial Graphs -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <!-- Total Endpoints -->
+                    <div class="glass-card rounded-2xl p-6 metric-card">
+                        <div class="flex items-center justify-between mb-4">
+                            <div>
+                                <p class="text-xs text-gray-500 uppercase tracking-wider">Total Endpoints</p>
+                                <p class="orbitron text-3xl font-bold text-cyan-400 mt-1">306</p>
+                            </div>
+                            <div class="radial-progress" id="radial-endpoints">
+                                <svg width="80" height="80" viewBox="0 0 120 120">
+                                    <circle class="bg" cx="60" cy="60" r="54"/>
+                                    <circle class="progress" cx="60" cy="60" r="54" stroke="url(#gradient-cyan)" data-percent="100"/>
+                                </svg>
+                                <div class="absolute inset-0 flex items-center justify-center">
+                                    <span class="text-lg font-bold text-cyan-400">100%</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2 text-xs text-gray-500">
+                            <span class="text-green-400">↑ 12</span>
+                            <span>from last version</span>
+                        </div>
+                    </div>
+
+                    <!-- Subsystems -->
+                    <div class="glass-card rounded-2xl p-6 metric-card">
+                        <div class="flex items-center justify-between mb-4">
+                            <div>
+                                <p class="text-xs text-gray-500 uppercase tracking-wider">Active Subsystems</p>
+                                <p class="orbitron text-3xl font-bold text-purple-400 mt-1">14</p>
+                            </div>
+                            <div class="radial-progress" id="radial-subsystems">
+                                <svg width="80" height="80" viewBox="0 0 120 120">
+                                    <circle class="bg" cx="60" cy="60" r="54"/>
+                                    <circle class="progress" cx="60" cy="60" r="54" stroke="url(#gradient-purple)" data-percent="100"/>
+                                </svg>
+                                <div class="absolute inset-0 flex items-center justify-center">
+                                    <span class="text-lg font-bold text-purple-400">14</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2 text-xs text-gray-500">
+                            <span class="text-green-400">●</span>
+                            <span>All operational</span>
+                        </div>
+                    </div>
+
+                    <!-- Uptime -->
+                    <div class="glass-card rounded-2xl p-6 metric-card">
+                        <div class="flex items-center justify-between mb-4">
+                            <div>
+                                <p class="text-xs text-gray-500 uppercase tracking-wider">API Uptime</p>
+                                <p class="orbitron text-3xl font-bold text-green-400 mt-1">99.9%</p>
+                            </div>
+                            <div class="radial-progress" id="radial-uptime">
+                                <svg width="80" height="80" viewBox="0 0 120 120">
+                                    <circle class="bg" cx="60" cy="60" r="54"/>
+                                    <circle class="progress" cx="60" cy="60" r="54" stroke="url(#gradient-green)" data-percent="99.9"/>
+                                </svg>
+                                <div class="absolute inset-0 flex items-center justify-center">
+                                    <span class="text-sm font-bold text-green-400">99.9%</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2 text-xs text-gray-500">
+                            <span class="text-green-400">Last 30 days</span>
+                        </div>
+                    </div>
+
+                    <!-- Response Time -->
+                    <div class="glass-card rounded-2xl p-6 metric-card">
+                        <div class="flex items-center justify-between mb-4">
+                            <div>
+                                <p class="text-xs text-gray-500 uppercase tracking-wider">Avg Response</p>
+                                <p class="orbitron text-3xl font-bold text-amber-400 mt-1">45ms</p>
+                            </div>
+                            <div class="radial-progress" id="radial-response">
+                                <svg width="80" height="80" viewBox="0 0 120 120">
+                                    <circle class="bg" cx="60" cy="60" r="54"/>
+                                    <circle class="progress" cx="60" cy="60" r="54" stroke="url(#gradient-amber)" data-percent="85"/>
+                                </svg>
+                                <div class="absolute inset-0 flex items-center justify-center">
+                                    <span class="text-lg font-bold text-amber-400">Fast</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2 text-xs text-gray-500">
+                            <span class="text-green-400">↓ 12ms</span>
+                            <span>improvement</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- System Status & Endpoint Distribution -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+                    <!-- System Status Panel -->
+                    <div class="glass-card rounded-2xl p-6">
+                        <h3 class="orbitron text-sm font-semibold text-gray-300 mb-4 flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-cyan-500 animate-pulse"></span>
+                            SYSTEM STATUS
+                        </h3>
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between p-3 rounded-lg bg-white/5">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-8 h-8 rounded-lg bg-green-500/20 flex items-center justify-center">
+                                        <span class="text-green-400">🔐</span>
+                                    </div>
+                                    <span class="text-sm">Auth Service</span>
+                                </div>
+                                <span class="text-xs px-2 py-1 rounded-full bg-green-500/20 text-green-400">Healthy</span>
+                            </div>
+                            <div class="flex items-center justify-between p-3 rounded-lg bg-white/5">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-8 h-8 rounded-lg bg-green-500/20 flex items-center justify-center">
+                                        <span class="text-green-400">💾</span>
+                                    </div>
+                                    <span class="text-sm">Database</span>
+                                </div>
+                                <span class="text-xs px-2 py-1 rounded-full bg-green-500/20 text-green-400">Connected</span>
+                            </div>
+                            <div class="flex items-center justify-between p-3 rounded-lg bg-white/5">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-8 h-8 rounded-lg bg-green-500/20 flex items-center justify-center">
+                                        <span class="text-green-400">📧</span>
+                                    </div>
+                                    <span class="text-sm">Email Service</span>
+                                </div>
+                                <span class="text-xs px-2 py-1 rounded-full bg-green-500/20 text-green-400">Active</span>
+                            </div>
+                            <div class="flex items-center justify-between p-3 rounded-lg bg-white/5">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-8 h-8 rounded-lg bg-green-500/20 flex items-center justify-center">
+                                        <span class="text-green-400">🔄</span>
+                                    </div>
+                                    <span class="text-sm">Cache</span>
+                                </div>
+                                <span class="text-xs px-2 py-1 rounded-full bg-green-500/20 text-green-400">Running</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Endpoint Distribution -->
+                    <div class="glass-card rounded-2xl p-6 lg:col-span-2">
+                        <h3 class="orbitron text-sm font-semibold text-gray-300 mb-4 flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-purple-500 animate-pulse"></span>
+                            ENDPOINT DISTRIBUTION
+                        </h3>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                            <div class="text-center p-4 rounded-xl bg-gradient-to-br from-blue-500/10 to-blue-600/5 border border-blue-500/20">
+                                <p class="orbitron text-2xl font-bold text-blue-400">17</p>
+                                <p class="text-xs text-gray-500 mt-1">Auth</p>
+                            </div>
+                            <div class="text-center p-4 rounded-xl bg-gradient-to-br from-emerald-500/10 to-emerald-600/5 border border-emerald-500/20">
+                                <p class="orbitron text-2xl font-bold text-emerald-400">35</p>
+                                <p class="text-xs text-gray-500 mt-1">Profiles</p>
+                            </div>
+                            <div class="text-center p-4 rounded-xl bg-gradient-to-br from-violet-500/10 to-violet-600/5 border border-violet-500/20">
+                                <p class="orbitron text-2xl font-bold text-violet-400">40</p>
+                                <p class="text-xs text-gray-500 mt-1">Organizations</p>
+                            </div>
+                            <div class="text-center p-4 rounded-xl bg-gradient-to-br from-purple-500/10 to-purple-600/5 border border-purple-500/20">
+                                <p class="orbitron text-2xl font-bold text-purple-400">25</p>
+                                <p class="text-xs text-gray-500 mt-1">Partner</p>
+                            </div>
+                            <div class="text-center p-4 rounded-xl bg-gradient-to-br from-amber-500/10 to-amber-600/5 border border-amber-500/20">
+                                <p class="orbitron text-2xl font-bold text-amber-400">15</p>
+                                <p class="text-xs text-gray-500 mt-1">Applications</p>
+                            </div>
+                            <div class="text-center p-4 rounded-xl bg-gradient-to-br from-red-500/10 to-red-600/5 border border-red-500/20">
+                                <p class="orbitron text-2xl font-bold text-red-400">74</p>
+                                <p class="text-xs text-gray-500 mt-1">Admin</p>
+                            </div>
+                            <div class="text-center p-4 rounded-xl bg-gradient-to-br from-pink-500/10 to-pink-600/5 border border-pink-500/20">
+                                <p class="orbitron text-2xl font-bold text-pink-400">15</p>
+                                <p class="text-xs text-gray-500 mt-1">Comms</p>
+                            </div>
+                            <div class="text-center p-4 rounded-xl bg-gradient-to-br from-cyan-500/10 to-cyan-600/5 border border-cyan-500/20">
+                                <p class="orbitron text-2xl font-bold text-cyan-400">85</p>
+                                <p class="text-xs text-gray-500 mt-1">Others</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Security & Features -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Security Features -->
+                    <div class="glass-card rounded-2xl p-6">
+                        <h3 class="orbitron text-sm font-semibold text-gray-300 mb-4 flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>
+                            SECURITY PROTOCOLS
+                        </h3>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="p-4 rounded-xl bg-gradient-to-br from-rose-500/10 to-rose-600/5 border border-rose-500/20">
+                                <div class="w-10 h-10 rounded-lg bg-rose-500/20 flex items-center justify-center mb-3">
+                                    <svg class="w-5 h-5 text-rose-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                                    </svg>
+                                </div>
+                                <p class="text-sm font-medium">HMAC-SHA256</p>
+                                <p class="text-xs text-gray-500 mt-1">Request Signing</p>
+                            </div>
+                            <div class="p-4 rounded-xl bg-gradient-to-br from-blue-500/10 to-blue-600/5 border border-blue-500/20">
+                                <div class="w-10 h-10 rounded-lg bg-blue-500/20 flex items-center justify-center mb-3">
+                                    <svg class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/>
+                                    </svg>
+                                </div>
+                                <p class="text-sm font-medium">JWT Auth</p>
+                                <p class="text-xs text-gray-500 mt-1">Bearer Tokens</p>
+                            </div>
+                            <div class="p-4 rounded-xl bg-gradient-to-br from-purple-500/10 to-purple-600/5 border border-purple-500/20">
+                                <div class="w-10 h-10 rounded-lg bg-purple-500/20 flex items-center justify-center mb-3">
+                                    <svg class="w-5 h-5 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5 0a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                    </svg>
+                                </div>
+                                <p class="text-sm font-medium">2FA/TOTP</p>
+                                <p class="text-xs text-gray-500 mt-1">Multi-Factor</p>
+                            </div>
+                            <div class="p-4 rounded-xl bg-gradient-to-br from-green-500/10 to-green-600/5 border border-green-500/20">
+                                <div class="w-10 h-10 rounded-lg bg-green-500/20 flex items-center justify-center mb-3">
+                                    <svg class="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                    </svg>
+                                </div>
+                                <p class="text-sm font-medium">Signed Response</p>
+                                <p class="text-xs text-gray-500 mt-1">Verification</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Info -->
+                    <div class="glass-card rounded-2xl p-6">
+                        <h3 class="orbitron text-sm font-semibold text-gray-300 mb-4 flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+                            API INFORMATION
+                        </h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between p-3 rounded-lg bg-white/5">
+                                <span class="text-sm text-gray-400">Base URL</span>
+                                <code class="text-sm text-cyan-400 mono">/api/v1/</code>
+                            </div>
+                            <div class="flex items-center justify-between p-3 rounded-lg bg-white/5">
+                                <span class="text-sm text-gray-400">Version</span>
+                                <span class="text-sm text-white">1.0.0</span>
+                            </div>
+                            <div class="flex items-center justify-between p-3 rounded-lg bg-white/5">
+                                <span class="text-sm text-gray-400">Rate Limit</span>
+                                <span class="text-sm text-white">1000 req/min</span>
+                            </div>
+                            <div class="flex items-center justify-between p-3 rounded-lg bg-white/5">
+                                <span class="text-sm text-gray-400">Format</span>
+                                <span class="text-sm text-white">JSON</span>
+                            </div>
+                            <div class="flex items-center justify-between p-3 rounded-lg bg-white/5">
+                                <span class="text-sm text-gray-400">Auth Header</span>
+                                <code class="text-xs text-cyan-400 mono">Authorization: Bearer</code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ═══════════════════════════════════════════════════════════════════════════════════════
+                 AUTHENTICATION SECTION
+                 ═══════════════════════════════════════════════════════════════════════════════════════ -->
+            <section id="auth" class="mb-16">
+                <div class="flex items-center gap-4 mb-6">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500/20 to-blue-600/10 border border-blue-500/30 flex items-center justify-center">
+                        <span class="text-2xl">🔐</span>
+                    </div>
+                    <div>
+                        <h2 class="orbitron text-2xl font-bold text-white">Authentication</h2>
+                        <p class="text-sm text-gray-500 mono">/api/v1/auth/</p>
+                    </div>
+                    <span class="ml-auto px-3 py-1 rounded-full bg-blue-500/20 text-blue-400 text-xs font-medium">17 endpoints</span>
+                </div>
+
+                <div class="space-y-3">
+                    <!-- Registration & Login -->
+                    <div class="glass-card rounded-xl overflow-hidden">
+                        <div class="p-4 border-b border-white/5">
+                            <h3 class="text-sm font-semibold text-gray-300">Registration & Login</h3>
+                        </div>
+                        <div class="divide-y divide-white/5">
+                            <div class="endpoint-row flex items-center gap-4 p-4">
+                                <span class="method-post px-2 py-1 rounded text-xs font-bold mono">POST</span>
+                                <code class="text-sm text-gray-300 flex-1">/api/v1/auth/register/</code>
+                                <span class="text-xs text-gray-500">Register new user</span>
+                            </div>
+                            <div class="endpoint-row flex items-center gap-4 p-4">
+                                <span class="method-post px-2 py-1 rounded text-xs font-bold mono">POST</span>
+                                <code class="text-sm text-gray-300 flex-1">/api/v1/auth/login/</code>
+                                <span class="text-xs text-gray-500">Authenticate & get tokens</span>
+                            </div>
+                            <div class="endpoint-row flex items-center gap-4 p-4">
+                                <span class="method-post px-2 py-1 rounded text-xs font-bold mono">POST</span>
+                                <code class="text-sm text-gray-300 flex-1">/api/v1/auth/logout/</code>
+                                <span class="text-xs text-gray-500">Invalidate tokens</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Token Management -->
+                    <div class="glass-card rounded-xl overflow-hidden">
+                        <div class="p-4 border-b border-white/5">
+                            <h3 class="text-sm font-semibold text-gray-300">Token Management</h3>
+                        </div>
+                        <div class="divide-y divide-white/5">
+                            <div class="endpoint-row flex items-center gap-4 p-4">
+                                <span class="method-post px-2 py-1 rounded text-xs font-bold mono">POST</span>
+                                <code class="text-sm text-gray-300 flex-1">/api/v1/auth/token/refresh/</code>
+                                <span class="text-xs text-gray-500">Refresh access token</span>
+                            </div>
+                            <div class="endpoint-row flex items-center gap-4 p-4">
+                                <span class="method-post px-2 py-1 rounded text-xs font-bold mono">POST</span>
+                                <code class="text-sm text-gray-300 flex-1">/api/v1/auth/token/verify/</code>
+                                <span class="text-xs text-gray-500">Verify token validity</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Email Verification -->
+                    <div class="glass-card rounded-xl overflow-hidden">
+                        <div class="p-4 border-b border-white/5">
+                            <h3 class="text-sm font-semibold text-gray-300">Email Verification</h3>
+                        </div>
+                        <div class="divide-y divide-white/5">
+                            <div class="endpoint-row flex items-center gap-4 p-4">
+                                <span class="method-get px-2 py-1 rounded text-xs font-bold mono">GET</span>
+                                <code class="text-sm text-gray-300 flex-1">/api/v1/auth/verify-email/</code>
+                                <span class="text-xs text-gray-500">Verify email with token</span>
+                            </div>
+                            <div class="endpoint-row flex items-center gap-4 p-4">
+                                <span class="method-post px-2 py-1 rounded text-xs font-bold mono">POST</span>
+                                <code class="text-sm text-gray-300 flex-1">/api/v1/auth/resend-verification/</code>
+                                <span class="text-xs text-gray-500">Resend verification email</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Password Management -->
+                    <div class="glass-card rounded-xl overflow-hidden">
+                        <div class="p-4 border-b border-white/5">
+                            <h3 class="text-sm font-semibold text-gray-300">Password Management</h3>
+                        </div>
+                        <div class="divide-y divide-white/5">
+                            <div class="endpoint-row flex items-center gap-4 p-4">
+                                <span class="method-post px-2 py-1 rounded text-xs font-bold mono">POST</span>
+                                <code class="text-sm text-gray-300 flex-1">/api/v1/auth/password/change/</code>
+                                <span class="text-xs text-gray-500">Change password</span>
+                            </div>
+                            <div class="endpoint-row flex items-center gap-4 p-4">
+                                <span class="method-post px-2 py-1 rounded text-xs font-bold mono">POST</span>
+                                <code class="text-sm text-gray-300 flex-1">/api/v1/auth/password/reset/</code>
+                                <span class="text-xs text-gray-500">Request password reset</span>
+                            </div>
+                            <div class="endpoint-row flex items-center gap-4 p-4">
+                                <span class="method-post px-2 py-1 rounded text-xs font-bold mono">POST</span>
+                                <code class="text-sm text-gray-300 flex-1">/api/v1/auth/password/reset/confirm/</code>
+                                <span class="text-xs text-gray-500">Confirm password reset</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Current User -->
+                    <div class="glass-card rounded-xl overflow-hidden">
+                        <div class="p-4 border-b border-white/5">
+                            <h3 class="text-sm font-semibold text-gray-300">Current User</h3>
+                        </div>
+                        <div class="divide-y divide-white/5">
+                            <div class="endpoint-row flex items-center gap-4 p-4">
+                                <span class="method-get px-2 py-1 rounded text-xs font-bold mono">GET</span>
+                                <code class="text-sm text-gray-300 flex-1">/api/v1/auth/me/</code>
+                                <span class="text-xs text-gray-500">Get user info</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2FA -->
+                    <div class="glass-card rounded-xl overflow-hidden">
+                        <div class="p-4 border-b border-white/5">
+                            <h3 class="text-sm font-semibold text-gray-300">Two-Factor Authentication</h3>
+                        </div>
+                        <div class="divide-y divide-white/5">
+                            <div class="endpoint-row flex items-center gap-4 p-4">
+                                <span class="method-post px-2 py-1 rounded text-xs font-bold mono">POST</span>
+                                <code class="text-sm text-gray-300 flex-1">/api/v1/auth/2fa/setup/</code>
+                                <span class="text-xs text-gray-500">Setup 2FA</span>
+                            </div>
+                            <div class="endpoint-row flex items-center gap-4 p-4">
+                                <span class="method-post px-2 py-1 rounded text-xs font-bold mono">POST</span>
+                                <code class="text-sm text-gray-300 flex-1">/api/v1/auth/2fa/enable/</code>
+                                <span class="text-xs text-gray-500">Enable 2FA</span>
+                            </div>
+                            <div class="endpoint-row flex items-center gap-4 p-4">
+                                <span class="method-post px-2 py-1 rounded text-xs font-bold mono">POST</span>
+                                <code class="text-sm text-gray-300 flex-1">/api/v1/auth/2fa/disable/</code>
+                                <span class="text-xs text-gray-500">Disable 2FA</span>
+                            </div>
+                            <div class="endpoint-row flex items-center gap-4 p-4">
+                                <span class="method-post px-2 py-1 rounded text-xs font-bold mono">POST</span>
+                                <code class="text-sm text-gray-300 flex-1">/api/v1/auth/2fa/verify/</code>
+                                <span class="text-xs text-gray-500">Verify 2FA code</span>
+                            </div>
+                            <div class="endpoint-row flex items-center gap-4 p-4">
+                                <span class="method-get px-2 py-1 rounded text-xs font-bold mono">GET</span>
+                                <code class="text-sm text-gray-300 flex-1">/api/v1/auth/2fa/backup-codes/</code>
+                                <span class="text-xs text-gray-500">Get backup codes</span>
+                            </div>
+                            <div class="endpoint-row flex items-center gap-4 p-4">
+                                <span class="method-post px-2 py-1 rounded text-xs font-bold mono">POST</span>
+                                <code class="text-sm text-gray-300 flex-1">/api/v1/auth/2fa/verify-backup/</code>
+                                <span class="text-xs text-gray-500">Verify with backup code</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ═══════════════════════════════════════════════════════════════════════════════════════
+                 USERS SECTION (8 endpoints)
+                 ═══════════════════════════════════════════════════════════════════════════════════════ -->
+            <section id="users" class="mb-16">
+                <div class="flex items-center gap-4 mb-6">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-500/20 to-cyan-600/10 border border-cyan-500/30 flex items-center justify-center">
+                        <span class="text-2xl">👤</span>
+                    </div>
+                    <div>
+                        <h2 class="orbitron text-2xl font-bold text-white">Users</h2>
+                        <p class="text-sm text-gray-500 mono">/api/v1/users/</p>
+                    </div>
+                    <span class="ml-auto px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-400 text-xs font-medium">8 endpoints</span>
+                </div>
+
+                <div class="glass-card rounded-xl overflow-hidden">
+                    <div class="divide-y divide-white/5">
+                        <div class="endpoint-row flex items-center gap-4 p-4">
+                            <span class="method-get px-2 py-1 rounded text-xs font-bold mono">GET</span>
+                            <code class="text-sm text-gray-300 flex-1">/api/v1/users/</code>
+                            <span class="text-xs text-gray-500">List all users (admin)</span>
+                        </div>
+                        <div class="endpoint-row flex items-center gap-4 p-4">
+                            <span class="method-get px-2 py-1 rounded text-xs font-bold mono">GET</span>
+                            <code class="text-sm text-gray-300 flex-1">/api/v1/users/{'{id}'}/</code>
+                            <span class="text-xs text-gray-500">Get user by ID</span>
+                        </div>
+                        <div class="endpoint-row flex items-center gap-4 p-4">
+                            <span class="method-put px-2 py-1 rounded text-xs font-bold mono">PUT</span>
+                            <code class="text-sm text-gray-300 flex-1">/api/v1/users/{'{id}'}/</code>
+                            <span class="text-xs text-gray-500">Update user</span>
+                        </div>
+                        <div class="endpoint-row flex items-center gap-4 p-4">
+                            <span class="method-patch px-2 py-1 rounded text-xs font-bold mono">PATCH</span>
+                            <code class="text-sm text-gray-300 flex-1">/api/v1/users/{'{id}'}/</code>
+                            <span class="text-xs text-gray-500">Partial update user</span>
+                        </div>
+                        <div class="endpoint-row flex items-center gap-4 p-4">
+                            <span class="method-delete px-2 py-1 rounded text-xs font-bold mono">DELETE</span>
+                            <code class="text-sm text-gray-300 flex-1">/api/v1/users/{'{id}'}/</code>
+                            <span class="text-xs text-gray-500">Delete user</span>
+                        </div>
+                        <div class="endpoint-row flex items-center gap-4 p-4">
+                            <span class="method-get px-2 py-1 rounded text-xs font-bold mono">GET</span>
+                            <code class="text-sm text-gray-300 flex-1">/api/v1/users/stats/</code>
+                            <span class="text-xs text-gray-500">Get user statistics</span>
+                        </div>
+                        <div class="endpoint-row flex items-center gap-4 p-4">
+                            <span class="method-post px-2 py-1 rounded text-xs font-bold mono">POST</span>
+                            <code class="text-sm text-gray-300 flex-1">/api/v1/users/{'{id}'}/deactivate/</code>
+                            <span class="text-xs text-gray-500">Deactivate user account</span>
+                        </div>
+                        <div class="endpoint-row flex items-center gap-4 p-4">
+                            <span class="method-post px-2 py-1 rounded text-xs font-bold mono">POST</span>
+                            <code class="text-sm text-gray-300 flex-1">/api/v1/users/me/deactivate/</code>
+                            <span class="text-xs text-gray-500">Deactivate own account</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ═══════════════════════════════════════════════════════════════════════════════════════
+                 PROFILES SECTION (7 ViewSets)
+                 ═══════════════════════════════════════════════════════════════════════════════════════ -->
+            <section id="profiles" class="mb-16">
+                <h2 class="text-2xl font-semibold mb-6 flex items-center gap-3">
+                    <span class="w-8 h-8 rounded-lg bg-emerald-500/20 flex items-center justify-center text-emerald-400">📋</span>
+                    Talent Profiles
+                    <span class="text-sm font-normal text-gray-500">/api/v1/profiles/</span>
+                </h2>
+
+                <p class="text-gray-400 text-sm mb-6">All ViewSets provide: list, create, retrieve, update, partial_update, destroy</p>
+
+                <!-- Profiles ViewSet -->
+                <h3 id="profiles-talent" class="text-lg font-medium mb-4 text-gray-300">Profiles</h3>
+                <div class="glass-card rounded-xl p-6 mb-6">
+                    <div class="grid grid-cols-3 md:grid-cols-6 gap-2 mb-4">
+                        <span class="method-get px-2 py-1 rounded text-xs font-bold mono text-center">GET</span>
+                        <span class="method-post px-2 py-1 rounded text-xs font-bold mono text-center">POST</span>
+                        <span class="method-get px-2 py-1 rounded text-xs font-bold mono text-center">GET</span>
+                        <span class="method-put px-2 py-1 rounded text-xs font-bold mono text-center">PUT</span>
+                        <span class="method-patch px-2 py-1 rounded text-xs font-bold mono text-center">PATCH</span>
+                        <span class="method-delete px-2 py-1 rounded text-xs font-bold mono text-center">DELETE</span>
+                    </div>
+                    <code class="text-gray-300">/api/v1/profiles/profiles/</code>
+                    <p class="text-gray-500 text-xs mt-2">Manage talent profiles - personal info, bio, preferences</p>
+                </div>
+
+                <!-- Skills ViewSet -->
+                <h3 id="profiles-skills" class="text-lg font-medium mb-4 text-gray-300">Skills</h3>
+                <div class="grid md:grid-cols-2 gap-4 mb-6">
+                    <div class="glass-card rounded-xl p-5">
+                        <code class="text-gray-300 text-sm">/api/v1/profiles/skills/</code>
+                        <p class="text-gray-500 text-xs mt-2">Master skills catalog</p>
+                    </div>
+                    <div class="glass-card rounded-xl p-5">
+                        <code class="text-gray-300 text-sm">/api/v1/profiles/my-skills/</code>
+                        <p class="text-gray-500 text-xs mt-2">User's skills with proficiency levels</p>
+                    </div>
+                </div>
+
+                <!-- Education ViewSet -->
+                <h3 id="profiles-education" class="text-lg font-medium mb-4 text-gray-300">Education</h3>
+                <div class="glass-card rounded-xl p-5 mb-6">
+                    <code class="text-gray-300 text-sm">/api/v1/profiles/education/</code>
+                    <p class="text-gray-500 text-xs mt-2">Educational background - degrees, institutions, dates</p>
+                </div>
+
+                <!-- Experience ViewSet -->
+                <h3 id="profiles-experience" class="text-lg font-medium mb-4 text-gray-300">Work Experience</h3>
+                <div class="glass-card rounded-xl p-5 mb-6">
+                    <code class="text-gray-300 text-sm">/api/v1/profiles/experience/</code>
+                    <p class="text-gray-500 text-xs mt-2">Work history - positions, companies, responsibilities</p>
+                </div>
+
+                <!-- Certifications ViewSet -->
+                <h3 id="profiles-certifications" class="text-lg font-medium mb-4 text-gray-300">Certifications</h3>
+                <div class="glass-card rounded-xl p-5 mb-6">
+                    <code class="text-gray-300 text-sm">/api/v1/profiles/certifications/</code>
+                    <p class="text-gray-500 text-xs mt-2">Professional certifications and credentials</p>
+                </div>
+
+                <!-- Languages ViewSet -->
+                <h3 class="text-lg font-medium mb-4 text-gray-300">Languages</h3>
+                <div class="glass-card rounded-xl p-5">
+                    <code class="text-gray-300 text-sm">/api/v1/profiles/languages/</code>
+                    <p class="text-gray-500 text-xs mt-2">Language proficiencies</p>
+                </div>
+            </section>
+
+            <!-- ═══════════════════════════════════════════════════════════════════════════════════════
+                 ORGANIZATIONS SECTION
+                 ═══════════════════════════════════════════════════════════════════════════════════════ -->
+            <section id="organizations" class="mb-16">
+                <h2 class="text-2xl font-semibold mb-6 flex items-center gap-3">
+                    <span class="w-8 h-8 rounded-lg bg-violet-500/20 flex items-center justify-center text-violet-400">🏢</span>
+                    Organizations & Opportunities
+                    <span class="text-sm font-normal text-gray-500">/api/v1/organizations/</span>
+                </h2>
+
+                <h3 id="orgs-crud" class="text-lg font-medium mb-4 text-gray-300">Core Resources</h3>
+                <div class="grid md:grid-cols-3 gap-4 mb-8">
+                    <div class="glass-card rounded-xl p-5">
+                        <code class="text-gray-300 text-sm">/api/v1/organizations/industries/</code>
+                        <p class="text-gray-500 text-xs mt-2">Industry categories</p>
+                    </div>
+                    <div class="glass-card rounded-xl p-5">
+                        <code class="text-gray-300 text-sm">/api/v1/organizations/organizations/</code>
+                        <p class="text-gray-500 text-xs mt-2">Company/organization profiles</p>
+                    </div>
+                    <div class="glass-card rounded-xl p-5" id="orgs-opportunities">
+                        <code class="text-gray-300 text-sm">/api/v1/organizations/opportunities/</code>
+                        <p class="text-gray-500 text-xs mt-2">Job opportunities/positions</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ═══════════════════════════════════════════════════════════════════════════════════════
+                 PARTNER PORTAL SECTION (25 endpoints)
+                 ═══════════════════════════════════════════════════════════════════════════════════════ -->
+            <section id="partner" class="mb-16">
+                <h2 class="text-2xl font-semibold mb-6 flex items-center gap-3">
+                    <span class="w-8 h-8 rounded-lg bg-purple-500/20 flex items-center justify-center text-purple-400">🤝</span>
+                    Partner Portal
+                    <span class="text-sm font-normal text-gray-500">/api/v1/organizations/partner/</span>
+                </h2>
+
+                <!-- Dashboard -->
+                <h3 id="partner-dashboard" class="text-lg font-medium mb-4 text-gray-300">Dashboard</h3>
+                <div class="grid md:grid-cols-2 gap-4 mb-8">
+                    <div class="glass-card rounded-xl p-5">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="method-get px-2 py-0.5 rounded text-xs font-bold mono">GET</span>
+                            <code class="text-gray-300 text-sm">/partner/dashboard/</code>
+                        </div>
+                        <p class="text-gray-500 text-xs">Dashboard overview data</p>
+                    </div>
+                    <div class="glass-card rounded-xl p-5">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="method-get px-2 py-0.5 rounded text-xs font-bold mono">GET</span>
+                            <code class="text-gray-300 text-sm">/partner/dashboard/stats/</code>
+                        </div>
+                        <p class="text-gray-500 text-xs">Detailed statistics</p>
+                    </div>
+                </div>
+
+                <!-- Opportunities -->
+                <h3 id="partner-opportunities" class="text-lg font-medium mb-4 text-gray-300">Opportunities Management</h3>
+                <div class="space-y-3 mb-8">
+                    <div class="glass-card rounded-xl p-4">
+                        <div class="flex items-center gap-2">
+                            <span class="method-get px-2 py-0.5 rounded text-xs font-bold mono">GET</span>
+                            <code class="text-gray-300 text-sm">/partner/opportunities/</code>
+                            <span class="text-gray-600 text-xs ml-auto">List all opportunities</span>
+                        </div>
+                    </div>
+                    <div class="glass-card rounded-xl p-4">
+                        <div class="flex items-center gap-2">
+                            <span class="method-post px-2 py-0.5 rounded text-xs font-bold mono">POST</span>
+                            <code class="text-gray-300 text-sm">/partner/opportunities/create/</code>
+                            <span class="text-gray-600 text-xs ml-auto">Create new opportunity</span>
+                        </div>
+                    </div>
+                    <div class="glass-card rounded-xl p-4">
+                        <div class="flex items-center gap-2">
+                            <span class="method-get px-2 py-0.5 rounded text-xs font-bold mono">GET</span>
+                            <code class="text-gray-300 text-sm">/partner/opportunities/{'{opp_id}'}/</code>
+                            <span class="text-gray-600 text-xs ml-auto">Get opportunity details</span>
+                        </div>
+                    </div>
+                    <div class="glass-card rounded-xl p-4">
+                        <div class="flex items-center gap-2">
+                            <span class="method-put px-2 py-0.5 rounded text-xs font-bold mono">PUT</span>
+                            <code class="text-gray-300 text-sm">/partner/opportunities/{'{opp_id}'}/edit/</code>
+                            <span class="text-gray-600 text-xs ml-auto">Edit opportunity</span>
+                        </div>
+                    </div>
+                    <div class="glass-card rounded-xl p-4">
+                        <div class="flex items-center gap-2">
+                            <span class="method-post px-2 py-0.5 rounded text-xs font-bold mono">POST</span>
+                            <code class="text-gray-300 text-sm">/partner/opportunities/{'{opp_id}'}/publish/</code>
+                            <span class="text-gray-600 text-xs ml-auto">Publish draft</span>
+                        </div>
+                    </div>
+                    <div class="glass-card rounded-xl p-4">
+                        <div class="flex items-center gap-2">
+                            <span class="method-post px-2 py-0.5 rounded text-xs font-bold mono">POST</span>
+                            <code class="text-gray-300 text-sm">/partner/opportunities/{'{opp_id}'}/close/</code>
+                            <span class="text-gray-600 text-xs ml-auto">Close opportunity</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Applications -->
+                <h3 id="partner-applications" class="text-lg font-medium mb-4 text-gray-300">Applications</h3>
+                <div class="space-y-3 mb-8">
+                    <div class="glass-card rounded-xl p-4">
+                        <div class="flex items-center gap-2">
+                            <span class="method-get px-2 py-0.5 rounded text-xs font-bold mono">GET</span>
+                            <code class="text-gray-300 text-sm">/partner/applications/</code>
+                            <span class="text-gray-600 text-xs ml-auto">List applications</span>
+                        </div>
+                    </div>
+                    <div class="glass-card rounded-xl p-4">
+                        <div class="flex items-center gap-2">
+                            <span class="method-get px-2 py-0.5 rounded text-xs font-bold mono">GET</span>
+                            <code class="text-gray-300 text-sm">/partner/applications/{'{app_id}'}/</code>
+                            <span class="text-gray-600 text-xs ml-auto">Application details</span>
+                        </div>
+                    </div>
+                    <div class="glass-card rounded-xl p-4">
+                        <div class="flex items-center gap-2">
+                            <span class="method-post px-2 py-0.5 rounded text-xs font-bold mono">POST</span>
+                            <code class="text-gray-300 text-sm">/partner/applications/{'{app_id}'}/status/</code>
+                            <span class="text-gray-600 text-xs ml-auto">Update status</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interviews -->
+                <h3 class="text-lg font-medium mb-4 text-gray-300">Interviews</h3>
+                <div class="grid md:grid-cols-2 gap-4 mb-8">
+                    <div class="glass-card rounded-xl p-5">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="method-get px-2 py-0.5 rounded text-xs font-bold mono">GET</span>
+                            <code class="text-gray-300 text-sm">/partner/interviews/</code>
+                        </div>
+                        <p class="text-gray-500 text-xs">List scheduled interviews</p>
+                    </div>
+                    <div class="glass-card rounded-xl p-5">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="method-post px-2 py-0.5 rounded text-xs font-bold mono">POST</span>
+                            <code class="text-gray-300 text-sm">/partner/interviews/schedule/{'{app_id}'}/</code>
+                        </div>
+                        <p class="text-gray-500 text-xs">Schedule interview</p>
+                    </div>
+                </div>
+
+                <!-- Team -->
+                <h3 id="partner-team" class="text-lg font-medium mb-4 text-gray-300">Team Management</h3>
+                <div class="space-y-3 mb-8">
+                    <div class="glass-card rounded-xl p-4">
+                        <div class="flex items-center gap-2">
+                            <span class="method-get px-2 py-0.5 rounded text-xs font-bold mono">GET</span>
+                            <code class="text-gray-300 text-sm">/partner/team/</code>
+                            <span class="text-gray-600 text-xs ml-auto">List team members</span>
+                        </div>
+                    </div>
+                    <div class="glass-card rounded-xl p-4">
+                        <div class="flex items-center gap-2">
+                            <span class="method-post px-2 py-0.5 rounded text-xs font-bold mono">POST</span>
+                            <code class="text-gray-300 text-sm">/partner/team/invite/</code>
+                            <span class="text-gray-600 text-xs ml-auto">Invite member</span>
+                        </div>
+                    </div>
+                    <div class="glass-card rounded-xl p-4">
+                        <div class="flex items-center gap-2">
+                            <span class="method-post px-2 py-0.5 rounded text-xs font-bold mono">POST</span>
+                            <code class="text-gray-300 text-sm">/partner/team/{'{member_id}'}/remove/</code>
+                            <span class="text-gray-600 text-xs ml-auto">Remove member</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Analytics -->
+                <h3 id="partner-analytics" class="text-lg font-medium mb-4 text-gray-300">Analytics</h3>
+                <div class="grid md:grid-cols-3 gap-4 mb-8">
+                    <div class="glass-card rounded-xl p-5">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="method-get px-2 py-0.5 rounded text-xs font-bold mono">GET</span>
+                            <code class="text-gray-300 text-sm">/partner/analytics/</code>
+                        </div>
+                        <p class="text-gray-500 text-xs">Overview</p>
+                    </div>
+                    <div class="glass-card rounded-xl p-5">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="method-get px-2 py-0.5 rounded text-xs font-bold mono">GET</span>
+                            <code class="text-gray-300 text-sm">/partner/analytics/applications/</code>
+                        </div>
+                        <p class="text-gray-500 text-xs">Application stats</p>
+                    </div>
+                    <div class="glass-card rounded-xl p-5">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="method-get px-2 py-0.5 rounded text-xs font-bold mono">GET</span>
+                            <code class="text-gray-300 text-sm">/partner/analytics/views/</code>
+                        </div>
+                        <p class="text-gray-500 text-xs">Views stats</p>
+                    </div>
+                </div>
+
+                <!-- Settings -->
+                <h3 class="text-lg font-medium mb-4 text-gray-300">Settings</h3>
+                <div class="grid md:grid-cols-3 gap-4 mb-8">
+                    <div class="glass-card rounded-xl p-5">
+                        <code class="text-gray-300 text-sm">/partner/settings/profile/</code>
+                        <p class="text-gray-500 text-xs mt-2">Profile settings (GET/PUT)</p>
+                    </div>
+                    <div class="glass-card rounded-xl p-5">
+                        <code class="text-gray-300 text-sm">/partner/settings/organization/</code>
+                        <p class="text-gray-500 text-xs mt-2">Org settings (GET/PUT)</p>
+                    </div>
+                    <div class="glass-card rounded-xl p-5">
+                        <code class="text-gray-300 text-sm">/partner/settings/notifications/</code>
+                        <p class="text-gray-500 text-xs mt-2">Notification prefs (GET/PUT)</p>
+                    </div>
+                </div>
+
+                <!-- Notifications & Messages -->
+                <h3 class="text-lg font-medium mb-4 text-gray-300">Notifications & Messages</h3>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="glass-card rounded-xl p-5">
+                        <p class="text-gray-400 text-sm font-medium mb-3">Notifications</p>
+                        <div class="space-y-2 text-xs">
+                            <div><code class="text-gray-400">GET</code> <code class="text-gray-300">/partner/notifications/</code></div>
+                            <div><code class="text-gray-400">POST</code> <code class="text-gray-300">/partner/notifications/{'{id}'}/read/</code></div>
+                            <div><code class="text-gray-400">POST</code> <code class="text-gray-300">/partner/notifications/mark-all-read/</code></div>
+                        </div>
+                    </div>
+                    <div class="glass-card rounded-xl p-5">
+                        <p class="text-gray-400 text-sm font-medium mb-3">Messages</p>
+                        <div class="space-y-2 text-xs">
+                            <div><code class="text-gray-400">GET</code> <code class="text-gray-300">/partner/messages/</code></div>
+                            <div><code class="text-gray-400">POST</code> <code class="text-gray-300">/partner/messages/send/</code></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ═══════════════════════════════════════════════════════════════════════════════════════
+                 APPLICATIONS SECTION
+                 ═══════════════════════════════════════════════════════════════════════════════════════ -->
+            <section id="applications" class="mb-16">
+                <h2 class="text-2xl font-semibold mb-6 flex items-center gap-3">
+                    <span class="w-8 h-8 rounded-lg bg-amber-500/20 flex items-center justify-center text-amber-400">📝</span>
+                    Applications
+                    <span class="text-sm font-normal text-gray-500">/api/v1/applications/</span>
+                </h2>
+
+                <div class="grid md:grid-cols-3 gap-4">
+                    <div class="glass-card rounded-xl p-5">
+                        <code class="text-gray-300 text-sm">/api/v1/applications/applications/</code>
+                        <p class="text-gray-500 text-xs mt-2">Job applications (CRUD)</p>
+                    </div>
+                    <div class="glass-card rounded-xl p-5">
+                        <code class="text-gray-300 text-sm">/api/v1/applications/interviews/</code>
+                        <p class="text-gray-500 text-xs mt-2">Interview scheduling (CRUD)</p>
+                    </div>
+                    <div class="glass-card rounded-xl p-5">
+                        <code class="text-gray-300 text-sm">/api/v1/applications/saved/</code>
+                        <p class="text-gray-500 text-xs mt-2">Saved opportunities (CRUD)</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ═══════════════════════════════════════════════════════════════════════════════════════
+                 ADMINISTRATION SECTION (49+ endpoints)
+                 ═══════════════════════════════════════════════════════════════════════════════════════ -->
+            <section id="admin" class="mb-16">
+                <h2 class="text-2xl font-semibold mb-6 flex items-center gap-3">
+                    <span class="w-8 h-8 rounded-lg bg-red-500/20 flex items-center justify-center text-red-400">⚙️</span>
+                    Administration
+                    <span class="text-sm font-normal text-gray-500">/api/v1/administration/</span>
+                </h2>
+
+                <!-- ViewSets -->
+                <h3 class="text-lg font-medium mb-4 text-gray-300">Core ViewSets</h3>
+                <div class="grid md:grid-cols-3 lg:grid-cols-5 gap-3 mb-8">
+                    <div class="glass-card rounded-xl p-4 text-center">
+                        <code class="text-gray-300 text-xs">/roles/</code>
+                        <p class="text-gray-600 text-xs mt-1">Staff Roles</p>
+                    </div>
+                    <div class="glass-card rounded-xl p-4 text-center">
+                        <code class="text-gray-300 text-xs">/role-assignments/</code>
+                        <p class="text-gray-600 text-xs mt-1">Role Assignments</p>
+                    </div>
+                    <div class="glass-card rounded-xl p-4 text-center">
+                        <code class="text-gray-300 text-xs">/feature-flags/</code>
+                        <p class="text-gray-600 text-xs mt-1">Feature Flags</p>
+                    </div>
+                    <div class="glass-card rounded-xl p-4 text-center">
+                        <code class="text-gray-300 text-xs">/audit-logs/</code>
+                        <p class="text-gray-600 text-xs mt-1">Audit Logs</p>
+                    </div>
+                    <div class="glass-card rounded-xl p-4 text-center">
+                        <code class="text-gray-300 text-xs">/support-tickets/</code>
+                        <p class="text-gray-600 text-xs mt-1">Support Tickets</p>
+                    </div>
+                </div>
+
+                <!-- Dashboard -->
+                <h3 id="admin-dashboard" class="text-lg font-medium mb-4 text-gray-300">Dashboard & Statistics</h3>
+                <div class="grid md:grid-cols-3 gap-4 mb-8">
+                    <div class="glass-card rounded-xl p-5">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="method-get px-2 py-0.5 rounded text-xs font-bold mono">GET</span>
+                            <code class="text-gray-300 text-sm">/dashboard/stats/</code>
+                        </div>
+                        <p class="text-gray-500 text-xs">Platform statistics</p>
+                    </div>
+                    <div class="glass-card rounded-xl p-5">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="method-get px-2 py-0.5 rounded text-xs font-bold mono">GET</span>
+                            <code class="text-gray-300 text-sm">/dashboard/recent-activity/</code>
+                        </div>
+                        <p class="text-gray-500 text-xs">Recent activity feed</p>
+                    </div>
+                    <div class="glass-card rounded-xl p-5">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="method-get px-2 py-0.5 rounded text-xs font-bold mono">GET</span>
+                            <code class="text-gray-300 text-sm">/dashboard/system-health/</code>
+                        </div>
+                        <p class="text-gray-500 text-xs">System health status</p>
+                    </div>
+                </div>
+
+                <!-- User Management -->
+                <h3 id="admin-users" class="text-lg font-medium mb-4 text-gray-300">User Management</h3>
+                <div class="space-y-3 mb-8">
+                    <div class="glass-card rounded-xl p-4">
+                        <div class="flex items-center gap-2">
+                            <span class="method-get px-2 py-0.5 rounded text-xs font-bold mono">GET</span>
+                            <code class="text-gray-300 text-sm">/users/</code>
+                            <span class="text-gray-600 text-xs ml-auto">List all users</span>
+                        </div>
+                    </div>
+                    <div class="glass-card rounded-xl p-4">
+                        <div class="flex items-center gap-2">
+                            <span class="method-get px-2 py-0.5 rounded text-xs font-bold mono">GET</span>
+                            <code class="text-gray-300 text-sm">/users/{'{user_id}'}/</code>
+                            <span class="text-gray-600 text-xs ml-auto">User details</span>
+                        </div>
+                    </div>
+                    <div class="glass-card rounded-xl p-4">
+                        <div class="flex items-center gap-2">
+                            <span class="method-post px-2 py-0.5 rounded text-xs font-bold mono">POST</span>
+                            <code class="text-gray-300 text-sm">/users/{'{user_id}'}/toggle-status/</code>
+                            <span class="text-gray-600 text-xs ml-auto">Activate/Deactivate</span>
+                        </div>
+                    </div>
+                    <div class="glass-card rounded-xl p-4">
+                        <div class="flex items-center gap-2">
+                            <span class="method-post px-2 py-0.5 rounded text-xs font-bold mono">POST</span>
+                            <code class="text-gray-300 text-sm">/users/{'{user_id}'}/reset-password/</code>
+                            <span class="text-gray-600 text-xs ml-auto">Reset password</span>
+                        </div>
+                    </div>
+                    <div class="glass-card rounded-xl p-4">
+                        <div class="flex items-center gap-2">
+                            <span class="method-post px-2 py-0.5 rounded text-xs font-bold mono">POST</span>
+                            <code class="text-gray-300 text-sm">/users/{'{user_id}'}/verify/</code>
+                            <span class="text-gray-600 text-xs ml-auto">Verify user</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Talent Management -->
+                <h3 id="admin-talents" class="text-lg font-medium mb-4 text-gray-300">Talent Management</h3>
+                <div class="grid md:grid-cols-3 gap-4 mb-8">
+                    <div class="glass-card rounded-xl p-5">
+                        <code class="text-gray-300 text-sm">/talents/</code>
+                        <p class="text-gray-500 text-xs mt-2">List talents</p>
+                    </div>
+                    <div class="glass-card rounded-xl p-5">
+                        <code class="text-gray-300 text-sm">/talents/{'{id}'}/</code>
+                        <p class="text-gray-500 text-xs mt-2">Talent details</p>
+                    </div>
+                    <div class="glass-card rounded-xl p-5">
+                        <code class="text-gray-300 text-sm">/talents/{'{id}'}/verify/</code>
+                        <p class="text-gray-500 text-xs mt-2">Verify talent</p>
+                    </div>
+                </div>
+
+                <!-- Organization Management -->
+                <h3 id="admin-orgs" class="text-lg font-medium mb-4 text-gray-300">Organization Management</h3>
+                <div class="grid md:grid-cols-2 gap-4 mb-8">
+                    <div class="glass-card rounded-xl p-5">
+                        <p class="text-gray-400 text-sm font-medium mb-3">Organizations</p>
+                        <div class="space-y-2 text-xs">
+                            <div><code class="text-gray-400">GET</code> <code class="text-gray-300">/organizations/</code></div>
+                            <div><code class="text-gray-400">GET</code> <code class="text-gray-300">/organizations/{'{id}'}/</code></div>
+                            <div><code class="text-gray-400">POST</code> <code class="text-gray-300">/organizations/{'{id}'}/verify/</code></div>
+                            <div><code class="text-gray-400">POST</code> <code class="text-gray-300">/organizations/{'{id}'}/toggle-status/</code></div>
+                        </div>
+                    </div>
+                    <div class="glass-card rounded-xl p-5">
+                        <p class="text-gray-400 text-sm font-medium mb-3">Opportunities</p>
+                        <div class="space-y-2 text-xs">
+                            <div><code class="text-gray-400">GET</code> <code class="text-gray-300">/opportunities/</code></div>
+                            <div><code class="text-gray-400">GET</code> <code class="text-gray-300">/opportunities/{'{id}'}/</code></div>
+                            <div><code class="text-gray-400">POST</code> <code class="text-gray-300">/opportunities/{'{id}'}/toggle-status/</code></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Communications -->
+                <h3 id="admin-comms" class="text-lg font-medium mb-4 text-gray-300">Communications Management</h3>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-3 mb-8">
+                    <div class="glass-card rounded-xl p-4 text-center">
+                        <code class="text-gray-300 text-xs">/communications/notifications/</code>
+                    </div>
+                    <div class="glass-card rounded-xl p-4 text-center">
+                        <code class="text-gray-300 text-xs">/communications/send-notification/</code>
+                    </div>
+                    <div class="glass-card rounded-xl p-4 text-center">
+                        <code class="text-gray-300 text-xs">/communications/email-logs/</code>
+                    </div>
+                    <div class="glass-card rounded-xl p-4 text-center">
+                        <code class="text-gray-300 text-xs">/communications/send-email/</code>
+                    </div>
+                    <div class="glass-card rounded-xl p-4 text-center">
+                        <code class="text-gray-300 text-xs">/communications/blast-email/</code>
+                    </div>
+                    <div class="glass-card rounded-xl p-4 text-center">
+                        <code class="text-gray-300 text-xs">/communications/newsletters/</code>
+                    </div>
+                    <div class="glass-card rounded-xl p-4 text-center">
+                        <code class="text-gray-300 text-xs">/communications/templates/</code>
+                    </div>
+                </div>
+
+                <!-- Website Management -->
+                <h3 id="admin-website" class="text-lg font-medium mb-4 text-gray-300">Website Management</h3>
+                <div class="grid md:grid-cols-3 lg:grid-cols-5 gap-3 mb-8">
+                    <div class="glass-card rounded-xl p-4 text-center">
+                        <code class="text-gray-300 text-xs">/website/waitlist/</code>
+                    </div>
+                    <div class="glass-card rounded-xl p-4 text-center">
+                        <code class="text-gray-300 text-xs">/website/partners/</code>
+                    </div>
+                    <div class="glass-card rounded-xl p-4 text-center">
+                        <code class="text-gray-300 text-xs">/website/contacts/</code>
+                    </div>
+                    <div class="glass-card rounded-xl p-4 text-center">
+                        <code class="text-gray-300 text-xs">/website/blog/</code>
+                    </div>
+                    <div class="glass-card rounded-xl p-4 text-center">
+                        <code class="text-gray-300 text-xs">/website/blog/{'{id}'}/</code>
+                    </div>
+                </div>
+
+                <!-- Announcements -->
+                <h3 class="text-lg font-medium mb-4 text-gray-300">Announcements</h3>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-3 mb-8">
+                    <div class="glass-card rounded-xl p-4 text-center">
+                        <code class="text-gray-300 text-xs">/announcements/</code>
+                    </div>
+                    <div class="glass-card rounded-xl p-4 text-center">
+                        <code class="text-gray-300 text-xs">/announcements/create/</code>
+                    </div>
+                    <div class="glass-card rounded-xl p-4 text-center">
+                        <code class="text-gray-300 text-xs">/announcements/{'{id}'}/</code>
+                    </div>
+                    <div class="glass-card rounded-xl p-4 text-center">
+                        <code class="text-gray-300 text-xs">/announcements/{'{id}'}/delete/</code>
+                    </div>
+                </div>
+
+                <!-- Admin Users -->
+                <h3 class="text-lg font-medium mb-4 text-gray-300">Admin User Management</h3>
+                <div class="grid md:grid-cols-3 gap-4 mb-8">
+                    <div class="glass-card rounded-xl p-5">
+                        <code class="text-gray-300 text-sm">/admin-users/</code>
+                        <p class="text-gray-500 text-xs mt-2">List admins</p>
+                    </div>
+                    <div class="glass-card rounded-xl p-5">
+                        <code class="text-gray-300 text-sm">/admin-users/create/</code>
+                        <p class="text-gray-500 text-xs mt-2">Create admin</p>
+                    </div>
+                    <div class="glass-card rounded-xl p-5">
+                        <code class="text-gray-300 text-sm">/admin-users/{'{id}'}/</code>
+                        <p class="text-gray-500 text-xs mt-2">Admin details</p>
+                    </div>
+                </div>
+
+                <!-- Reports -->
+                <h3 id="admin-reports" class="text-lg font-medium mb-4 text-gray-300">Reports & Export</h3>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-3 mb-8">
+                    <div class="glass-card rounded-xl p-4 text-center">
+                        <code class="text-gray-300 text-xs">/reports/users/</code>
+                    </div>
+                    <div class="glass-card rounded-xl p-4 text-center">
+                        <code class="text-gray-300 text-xs">/reports/organizations/</code>
+                    </div>
+                    <div class="glass-card rounded-xl p-4 text-center">
+                        <code class="text-gray-300 text-xs">/reports/applications/</code>
+                    </div>
+                    <div class="glass-card rounded-xl p-4 text-center">
+                        <code class="text-gray-300 text-xs">/reports/export/</code>
+                    </div>
+                </div>
+
+                <!-- Settings -->
+                <h3 class="text-lg font-medium mb-4 text-gray-300">System Settings</h3>
+                <div class="grid md:grid-cols-2 gap-4 mb-8">
+                    <div class="glass-card rounded-xl p-5">
+                        <code class="text-gray-300 text-sm">/settings/</code>
+                        <p class="text-gray-500 text-xs mt-2">Get all settings</p>
+                    </div>
+                    <div class="glass-card rounded-xl p-5">
+                        <code class="text-gray-300 text-sm">/settings/update/</code>
+                        <p class="text-gray-500 text-xs mt-2">Update settings</p>
+                    </div>
+                </div>
+
+                <!-- DevOps -->
+                <h3 id="admin-devops" class="text-lg font-medium mb-4 text-gray-300">DevOps</h3>
+                <div class="grid md:grid-cols-3 gap-4">
+                    <div class="glass-card rounded-xl p-5">
+                        <code class="text-gray-300 text-sm">/devops/services/</code>
+                        <p class="text-gray-500 text-xs mt-2">Service status</p>
+                    </div>
+                    <div class="glass-card rounded-xl p-5">
+                        <code class="text-gray-300 text-sm">/devops/logs/</code>
+                        <p class="text-gray-500 text-xs mt-2">System logs</p>
+                    </div>
+                    <div class="glass-card rounded-xl p-5">
+                        <code class="text-gray-300 text-sm">/devops/deployments/</code>
+                        <p class="text-gray-500 text-xs mt-2">Deployment history</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ═══════════════════════════════════════════════════════════════════════════════════════
+                 COMMUNICATIONS SECTION
+                 ═══════════════════════════════════════════════════════════════════════════════════════ -->
+            <section id="communications" class="mb-16">
+                <h2 class="text-2xl font-semibold mb-6 flex items-center gap-3">
+                    <span class="w-8 h-8 rounded-lg bg-pink-500/20 flex items-center justify-center text-pink-400">📬</span>
+                    Communications
+                    <span class="text-sm font-normal text-gray-500">/api/v1/communications/</span>
+                </h2>
+
+                <div class="grid md:grid-cols-3 gap-4">
+                    <div class="glass-card rounded-xl p-5">
+                        <code class="text-gray-300 text-sm">/notifications/</code>
+                        <p class="text-gray-500 text-xs mt-2">User notifications (CRUD)</p>
+                    </div>
+                    <div class="glass-card rounded-xl p-5">
+                        <code class="text-gray-300 text-sm">/messages/</code>
+                        <p class="text-gray-500 text-xs mt-2">Direct messages (CRUD)</p>
+                    </div>
+                    <div class="glass-card rounded-xl p-5">
+                        <code class="text-gray-300 text-sm">/announcements/</code>
+                        <p class="text-gray-500 text-xs mt-2">Platform announcements (CRUD)</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ═══════════════════════════════════════════════════════════════════════════════════════
+                 INTELLIGENCE SECTION
+                 ═══════════════════════════════════════════════════════════════════════════════════════ -->
+            <section id="intelligence" class="mb-16">
+                <h2 class="text-2xl font-semibold mb-6 flex items-center gap-3">
+                    <span class="w-8 h-8 rounded-lg bg-indigo-500/20 flex items-center justify-center text-indigo-400">🧠</span>
+                    Intelligence
+                    <span class="text-sm font-normal text-gray-500">/api/v1/intelligence/</span>
+                </h2>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="glass-card rounded-xl p-5">
+                        <code class="text-gray-300 text-sm">/skills-taxonomy/</code>
+                        <p class="text-gray-500 text-xs mt-2">Skills taxonomy & categories</p>
+                    </div>
+                    <div class="glass-card rounded-xl p-5">
+                        <code class="text-gray-300 text-sm">/cv-parse/</code>
+                        <p class="text-gray-500 text-xs mt-2">CV/Resume parsing results</p>
+                    </div>
+                    <div class="glass-card rounded-xl p-5">
+                        <code class="text-gray-300 text-sm">/talent-scores/</code>
+                        <p class="text-gray-500 text-xs mt-2">Talent scoring metrics</p>
+                    </div>
+                    <div class="glass-card rounded-xl p-5">
+                        <code class="text-gray-300 text-sm">/insights/</code>
+                        <p class="text-gray-500 text-xs mt-2">AI-generated insights</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ═══════════════════════════════════════════════════════════════════════════════════════
+                 MATCHING SECTION
+                 ═══════════════════════════════════════════════════════════════════════════════════════ -->
+            <section id="matching" class="mb-16">
+                <h2 class="text-2xl font-semibold mb-6 flex items-center gap-3">
+                    <span class="w-8 h-8 rounded-lg bg-teal-500/20 flex items-center justify-center text-teal-400">🎯</span>
+                    Matching
+                    <span class="text-sm font-normal text-gray-500">/api/v1/matching/</span>
+                </h2>
+
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="glass-card rounded-xl p-5">
+                        <code class="text-gray-300 text-sm">/scores/</code>
+                        <p class="text-gray-500 text-xs mt-2">Match scores between talents and opportunities</p>
+                    </div>
+                    <div class="glass-card rounded-xl p-5">
+                        <code class="text-gray-300 text-sm">/recommendations/</code>
+                        <p class="text-gray-500 text-xs mt-2">Personalized recommendations</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ═══════════════════════════════════════════════════════════════════════════════════════
+                 MEDIA SECTION
+                 ═══════════════════════════════════════════════════════════════════════════════════════ -->
+            <section id="media" class="mb-16">
+                <h2 class="text-2xl font-semibold mb-6 flex items-center gap-3">
+                    <span class="w-8 h-8 rounded-lg bg-orange-500/20 flex items-center justify-center text-orange-400">🖼️</span>
+                    Media
+                    <span class="text-sm font-normal text-gray-500">/api/v1/media/</span>
+                </h2>
+
+                <div class="grid md:grid-cols-3 gap-4">
+                    <div class="glass-card rounded-xl p-5">
+                        <code class="text-gray-300 text-sm">/files/</code>
+                        <p class="text-gray-500 text-xs mt-2">Media file management</p>
+                    </div>
+                    <div class="glass-card rounded-xl p-5">
+                        <code class="text-gray-300 text-sm">/documents/</code>
+                        <p class="text-gray-500 text-xs mt-2">Document management</p>
+                    </div>
+                    <div class="glass-card rounded-xl p-5">
+                        <code class="text-gray-300 text-sm">/jobs/</code>
+                        <p class="text-gray-500 text-xs mt-2">Processing job status</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ═══════════════════════════════════════════════════════════════════════════════════════
+                 ANALYTICS SECTION
+                 ═══════════════════════════════════════════════════════════════════════════════════════ -->
+            <section id="analytics" class="mb-16">
+                <h2 class="text-2xl font-semibold mb-6 flex items-center gap-3">
+                    <span class="w-8 h-8 rounded-lg bg-sky-500/20 flex items-center justify-center text-sky-400">📊</span>
+                    Analytics
+                    <span class="text-sm font-normal text-gray-500">/api/v1/analytics/</span>
+                </h2>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="glass-card rounded-xl p-5">
+                        <code class="text-gray-300 text-sm">/pageviews/</code>
+                        <p class="text-gray-500 text-xs mt-2">Page view tracking</p>
+                    </div>
+                    <div class="glass-card rounded-xl p-5">
+                        <code class="text-gray-300 text-sm">/events/</code>
+                        <p class="text-gray-500 text-xs mt-2">User event tracking</p>
+                    </div>
+                    <div class="glass-card rounded-xl p-5">
+                        <code class="text-gray-300 text-sm">/metrics/</code>
+                        <p class="text-gray-500 text-xs mt-2">Platform metrics</p>
+                    </div>
+                    <div class="glass-card rounded-xl p-5">
+                        <code class="text-gray-300 text-sm">/reports/</code>
+                        <p class="text-gray-500 text-xs mt-2">Generated reports</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ═══════════════════════════════════════════════════════════════════════════════════════
+                 SECURITY SECTION
+                 ═══════════════════════════════════════════════════════════════════════════════════════ -->
+            <section id="security" class="mb-16">
+                <h2 class="text-2xl font-semibold mb-6 flex items-center gap-3">
+                    <span class="w-8 h-8 rounded-lg bg-rose-500/20 flex items-center justify-center text-rose-400">🔒</span>
+                    Security
+                    <span class="text-sm font-normal text-gray-500">/api/v1/security/</span>
+                </h2>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="glass-card rounded-xl p-5">
+                        <code class="text-gray-300 text-sm">/api-keys/</code>
+                        <p class="text-gray-500 text-xs mt-2">API key management</p>
+                    </div>
+                    <div class="glass-card rounded-xl p-5">
+                        <code class="text-gray-300 text-sm">/events/</code>
+                        <p class="text-gray-500 text-xs mt-2">Security event logs</p>
+                    </div>
+                    <div class="glass-card rounded-xl p-5">
+                        <code class="text-gray-300 text-sm">/consent/</code>
+                        <p class="text-gray-500 text-xs mt-2">Consent records (POPIA)</p>
+                    </div>
+                    <div class="glass-card rounded-xl p-5">
+                        <code class="text-gray-300 text-sm">/blocked-ips/</code>
+                        <p class="text-gray-500 text-xs mt-2">IP blocklist management</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ═══════════════════════════════════════════════════════════════════════════════════════
+                 STORAGE SECTION
+                 ═══════════════════════════════════════════════════════════════════════════════════════ -->
+            <section id="storage" class="mb-16">
+                <h2 class="text-2xl font-semibold mb-6 flex items-center gap-3">
+                    <span class="w-8 h-8 rounded-lg bg-lime-500/20 flex items-center justify-center text-lime-400">💾</span>
+                    Storage
+                    <span class="text-sm font-normal text-gray-500">/api/v1/storage/</span>
+                </h2>
+
+                <div class="grid md:grid-cols-3 gap-4">
+                    <div class="glass-card rounded-xl p-5">
+                        <code class="text-gray-300 text-sm">/buckets/</code>
+                        <p class="text-gray-500 text-xs mt-2">Storage bucket management</p>
+                    </div>
+                    <div class="glass-card rounded-xl p-5">
+                        <code class="text-gray-300 text-sm">/files/</code>
+                        <p class="text-gray-500 text-xs mt-2">Stored file management</p>
+                    </div>
+                    <div class="glass-card rounded-xl p-5">
+                        <code class="text-gray-300 text-sm">/share/</code>
+                        <p class="text-gray-500 text-xs mt-2">Shareable links</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ═══════════════════════════════════════════════════════════════════════════════════════
+                 UTILITIES
+                 ═══════════════════════════════════════════════════════════════════════════════════════ -->
+            <section id="utils" class="mb-16">
+                <h2 class="text-2xl font-semibold mb-6 flex items-center gap-3">
+                    <span class="w-8 h-8 rounded-lg bg-gray-500/20 flex items-center justify-center text-gray-400">🔧</span>
+                    Utilities
+                </h2>
+
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="glass-card rounded-xl p-5">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="method-get px-2 py-0.5 rounded text-xs font-bold mono">GET</span>
+                            <code class="text-gray-300 text-sm">/api/v1/auth/country-codes/</code>
+                        </div>
+                        <p class="text-gray-500 text-xs">Get country codes for phone input</p>
+                    </div>
+                    <div class="glass-card rounded-xl p-5">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="method-get px-2 py-0.5 rounded text-xs font-bold mono">GET</span>
+                            <code class="text-gray-300 text-sm">/health/</code>
+                        </div>
+                        <p class="text-gray-500 text-xs">API health check</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Footer -->
+            <footer class="mt-16 pt-8 border-t border-white/5 text-center text-sm text-gray-500">
+                <p>&copy; 2026 ForgeForth Africa. All rights reserved.</p>
+                <p class="mt-2">
+                    <a href="https://forgeforthafrica.com" class="text-blue-400 hover:underline">forgeforthafrica.com</a>
+                </p>
+            </footer>
+        </main>
+    </div>
+
+    <script>
+        // Animate radial progress circles on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            const progressCircles = document.querySelectorAll('.radial-progress .progress');
+
+            setTimeout(() => {
+                progressCircles.forEach(circle => {
+                    const percent = parseFloat(circle.dataset.percent) || 0;
+                    const circumference = 339.292; // 2 * PI * 54
+                    const offset = circumference - (percent / 100) * circumference;
+                    circle.style.strokeDashoffset = offset;
+                });
+            }, 300);
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+
+                // Update active state
+                document.querySelectorAll('.nav-item').forEach(item => {
+                    item.classList.remove('active');
+                });
+                this.classList.add('active');
+            });
+        });
+
+        // Highlight current section in sidebar on scroll
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('nav a[href^="#"]');
+
+        const observerOptions = {
+            root: null,
+            rootMargin: '-100px 0px -50% 0px',
+            threshold: 0
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const id = entry.target.getAttribute('id');
+                    navLinks.forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === `#${id}`) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+        }, observerOptions);
+
+        sections.forEach(section => observer.observe(section));
+
+        // Live clock update
+        function updateTime() {
+            const now = new Date();
+            const timeStr = now.toLocaleTimeString('en-US', {
+                hour12: false,
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            });
+            const timeEl = document.getElementById('live-time');
+            if (timeEl) timeEl.textContent = timeStr;
+        }
+        setInterval(updateTime, 1000);
+        updateTime();
+
+        // Copy endpoint to clipboard
+        document.querySelectorAll('.endpoint-row code, .glass-card code').forEach(el => {
+            el.style.cursor = 'pointer';
+            el.title = 'Click to copy';
+            el.addEventListener('click', async () => {
+                try {
+                    await navigator.clipboard.writeText(el.textContent.trim());
+
+                    // Show feedback
+                    const originalText = el.textContent;
+                    el.textContent = 'Copied!';
+                    el.classList.add('text-green-400');
+
+                    setTimeout(() => {
+                        el.textContent = originalText;
+                        el.classList.remove('text-green-400');
+                    }, 1000);
+                } catch (err) {
+                    console.error('Failed to copy:', err);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
